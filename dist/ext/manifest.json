@@ -1,21 +1,21 @@
 {
- "generated": 7835,
+ "generated": 8039,
  "categories": {
   "core.m3u": [
    "精选频道",
-   125
+   129
   ],
   "local.m3u": [
    "地方台",
-   137
+   146
   ],
   "intl.m3u": [
    "境外频道",
-   7006
+   7191
   ],
   "music.m3u": [
    "音乐频道",
-   566
+   572
   ],
   "adult.m3u": [
    "成人频道",
@@ -25,43 +25,43 @@
  "regions": {
   "region/欧洲.m3u": [
    "欧洲",
-   2362
+   2392
   ],
   "region/北美.m3u": [
    "北美",
-   1624
+   1733
   ],
   "region/南美.m3u": [
    "南美",
-   727
+   756
   ],
   "region/南亚.m3u": [
    "南亚",
-   644
+   645
   ],
   "region/西亚.m3u": [
    "西亚",
-   440
+   437
   ],
   "region/中美洲加勒比.m3u": [
    "中美洲加勒比",
-   330
+   326
   ],
   "region/未知地区.m3u": [
    "未知地区",
-   323
+   324
   ],
   "region/东南亚.m3u": [
    "东南亚",
-   250
+   275
   ],
   "region/非洲.m3u": [
    "非洲",
-   149
+   147
   ],
   "region/东亚.m3u": [
    "东亚",
-   95
+   94
   ],
   "region/大洋洲.m3u": [
    "大洋洲",
@@ -79,15 +79,15 @@
  "countries": {
   "country/us.m3u": [
    "美国(us)",
-   1458
+   1571
   ],
   "country/in.m3u": [
    "印度(in)",
-   589
+   590
   ],
   "country/de.m3u": [
    "德国(de)",
-   306
+   307
   ],
   "country/se.m3u": [
    "瑞典(se)",
@@ -95,7 +95,7 @@
   ],
   "country/ru.m3u": [
    "俄罗斯(ru)",
-   239
+   248
   ],
   "country/es.m3u": [
    "西班牙(es)",
@@ -107,7 +107,7 @@
   ],
   "country/it.m3u": [
    "意大利(it)",
-   177
+   176
   ],
   "country/ro.m3u": [
    "罗马尼亚(ro)",
@@ -119,11 +119,11 @@
   ],
   "country/cl.m3u": [
    "智利(cl)",
-   132
+   141
   ],
   "country/pl.m3u": [
    "波兰(pl)",
-   131
+   133
   ],
   "country/tr.m3u": [
    "土耳其(tr)",
@@ -133,69 +133,69 @@
    "巴西(br)",
    122
   ],
+  "country/ar.m3u": [
+   "阿根廷(ar)",
+   120
+  ],
   "country/pe.m3u": [
    "秘鲁(pe)",
    115
   ],
-  "country/ar.m3u": [
-   "阿根廷(ar)",
-   113
+  "country/uk.m3u": [
+   "英国(uk)",
+   107
   ],
   "country/nl.m3u": [
    "荷兰(nl)",
-   107
-  ],
-  "country/mx.m3u": [
-   "墨西哥(mx)",
-   105
+   106
   ],
   "country/hu.m3u": [
    "匈牙利(hu)",
-   103
+   104
   ],
-  "country/uk.m3u": [
-   "英国(uk)",
-   95
-  ],
-  "country/id.m3u": [
-   "印尼(id)",
-   93
+  "country/mx.m3u": [
+   "墨西哥(mx)",
+   98
   ],
   "country/ir.m3u": [
    "伊朗(ir)",
    92
   ],
-  "country/co.m3u": [
-   "哥伦比亚(co)",
-   74
+  "country/id.m3u": [
+   "印尼(id)",
+   90
+  ],
+  "country/vn.m3u": [
+   "越南(vn)",
+   75
   ],
   "country/cz.m3u": [
    "捷克(cz)",
    74
   ],
-  "country/vn.m3u": [
-   "越南(vn)",
-   62
+  "country/co.m3u": [
+   "哥伦比亚(co)",
+   73
   ],
   "country/ca.m3u": [
    "加拿大(ca)",
-   61
+   64
   ],
   "country/gr.m3u": [
    "希腊(gr)",
    56
   ],
-  "country/ua.m3u": [
-   "乌克兰(ua)",
-   55
-  ],
   "country/ve.m3u": [
    "委内瑞拉(ve)",
-   51
+   52
   ],
   "country/th.m3u": [
    "泰国(th)",
-   50
+   51
+  ],
+  "country/ua.m3u": [
+   "乌克兰(ua)",
+   49
   ],
   "country/bo.m3u": [
    "BO(bo)",
@@ -211,11 +211,11 @@
   ],
   "country/kr.m3u": [
    "韩国(kr)",
-   35
+   34
   ],
   "country/cn.m3u": [
    "中国(cn)",
-   35
+   34
   ],
   "country/sk.m3u": [
    "SK(sk)",
@@ -225,13 +225,17 @@
    "伊拉克(iq)",
    33
   ],
-  "country/hn.m3u": [
-   "HN(hn)",
-   33
-  ],
   "country/cr.m3u": [
    "CR(cr)",
    32
+  ],
+  "country/py.m3u": [
+   "PY(py)",
+   31
+  ],
+  "country/hn.m3u": [
+   "HN(hn)",
+   31
   ],
   "country/au.m3u": [
    "澳大利亚(au)",
@@ -247,46 +251,42 @@
   ],
   "country/pk.m3u": [
    "巴基斯坦(pk)",
-   22
+   23
   ],
   "country/ae.m3u": [
    "阿联酋(ae)",
    22
   ],
+  "country/pt.m3u": [
+   "葡萄牙(pt)",
+   22
+  ],
+  "country/rs.m3u": [
+   "RS(rs)",
+   21
+  ],
+  "country/bg.m3u": [
+   "保加利亚(bg)",
+   20
+  ],
   "country/ng.m3u": [
    "尼日利亚(ng)",
    20
   ],
-  "country/rs.m3u": [
-   "RS(rs)",
-   20
-  ],
-  "country/be.m3u": [
-   "比利时(be)",
-   19
-  ],
-  "country/pt.m3u": [
-   "葡萄牙(pt)",
+  "country/ch.m3u": [
+   "瑞士(ch)",
    19
   ],
   "country/kh.m3u": [
    "KH(kh)",
    18
   ],
-  "country/ch.m3u": [
-   "瑞士(ch)",
-   18
-  ],
-  "country/py.m3u": [
-   "PY(py)",
+  "country/be.m3u": [
+   "比利时(be)",
    17
   ],
   "country/ps.m3u": [
    "PS(ps)",
-   16
-  ],
-  "country/sa.m3u": [
-   "沙特(sa)",
    16
   ],
   "country/by.m3u": [
@@ -295,10 +295,6 @@
   ],
   "country/qa.m3u": [
    "QA(qa)",
-   15
-  ],
-  "country/lb.m3u": [
-   "LB(lb)",
    15
   ],
   "country/jo.m3u": [
