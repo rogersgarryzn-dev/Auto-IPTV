@@ -72,8 +72,6 @@ https://live1.acangroup.org:1929/publiclive/crtv_sport/playlist.m3u8
 https://broadlio.com/hls/tv/cavi-tv.m3u8
 #EXTINF:-1 tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_Logo_chada_tv_2ee1412d38.png" group-title="境外频道",Chada TV (720p)
 https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/WjHSrHN.png" group-title="境外频道",Champion TV
-https://stream.berosat.live/hls/champion-tv/champion-tv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/rGbTvtZ.png" group-title="境外频道",DRTV International
 https://vps122407.serveur-vps.net/hls/drtv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/G4niWUp.png" group-title="境外频道",Daabaaru TV (1080p)
@@ -159,6 +157,8 @@ https://lnmlive.com/live/lnmtv.m3u8
 https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Lixdof%20TV.jpeg" group-title="境外频道",Lixdof TV (720p)
 https://2nbyjq47d53k-hls-live.5centscdn.com/Lixdofmultimedia/f55247a8bae691deb0ae56982af2d6bf.sdp/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/fQhrsdr.png" group-title="境外频道",Lollywood HD TV
+https://stream.berosat.live/hls/lollywood-hd/lollywood-hd.m3u8
 #EXTINF:-1 tvg-logo="https://i.ibb.co/xXZ5kFy/unnamed.jpg" group-title="境外频道",Louga TV (480p)
 https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/EPmWNfz.jpg" group-title="境外频道",MERU TV (720p) [Not 24/7]
@@ -226,6 +226,8 @@ https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/master.m3u8
 https://live.saharamedias.net:3317/live/shara24live.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Nb08dfK.png" group-title="境外频道",Salvation TV (Nigeria) (576p)
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_017/Stream/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/mv3S1Zc.png" group-title="境外频道",Savane TV
+https://savane24.tv:5443/LiveApp/streams/Y4fyif69Q0ll6MeH2190896734859843.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/MeCSPsI.jpg" group-title="境外频道",SenJeunes TV (480p) [Not 24/7]
 https://stream.sen-gt.com/senjeunestv/myStream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/i9P2qjs.png" group-title="境外频道",Seneweb TV [Geo-blocked]

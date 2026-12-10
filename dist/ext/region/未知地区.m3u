@@ -54,6 +54,8 @@ http://video.oct.dc.gov/out/u/15_12.m3u8?checkedby:iptvcat.com
 http://video.oct.dc.gov/out/u/15_12.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/GnZicVH.png" group-title="境外频道",Dios Te Ve Kids (720p)
 https://s.emisoras.tv:8081/diostevekids/index.m3u8
+#EXTINF:-1 group-title="境外频道",Dunya News
+http://imob.dunyanews.tv/live/_definst_/dunyalive_1/FluxusTV.m3u8?checkedby:iptvcat.com
 #EXTINF:-1 group-title="境外频道",EBS 키즈
 http://ebsonairios.ebs.co.kr/ebsutablet500k/_definst_/tablet500k/chunklist_w1965791004.m3u8?zshijd
 #EXTINF:-1 group-title="境外频道",EBS+ 1
