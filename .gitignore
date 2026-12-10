@@ -12,3 +12,6 @@ ext_check.json
 
 # 系统文件
 .DS_Store
+
+# 可选功能（需要时手动启用）
+optional/
