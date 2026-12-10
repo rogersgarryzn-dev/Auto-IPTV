@@ -1,0 +1,78 @@
+# IPTV 直播源自动更新
+
+多源合并 → 频道归一化 → 去重 → 广告过滤 → 三级可用性校验 → 生成 M3U 订阅文件，由 GitHub Actions 每日自动执行，GitHub Pages 托管发布。
+
+## 订阅地址
+
+部署完成后替换 `用户名` / `仓库名`：
+
+| 文件 | 内容 | 频道数 |
+|---|---|---|
+| `iptv.m3u` | 央视 + 省级卫视 + 港澳台（深度校验） | ~86 |
+| `cctv.m3u` | CCTV 1-17、CCTV-8K、付费频道、CETV、CGTN | ~38 |
+| `satellite.m3u` | 全部省级卫视 | ~35 |
+| `hk_tw_mo.m3u` | TVB、凤凰、台视、港台电视等 | ~13 |
+| `extended.m3u` | 地方台 + 境外 + 音乐 + 成人（轻量校验） | ~7800 |
+
+```
+https://用户名.github.io/仓库名/iptv.m3u
+```
+
+国内访问 raw.githubusercontent.com 不稳时用 jsDelivr 镜像：
+
+```
+https://cdn.jsdelivr.net/gh/用户名/仓库名@main/dist/iptv.m3u
+```
+
+## 数据源
+
+- [iptv-org/iptv](https://github.com/iptv-org/iptv)
+- [cs3306/IPTV-Sources](https://github.com/cs3306/IPTV-Sources)
+- [peterhchina/iptv](https://github.com/peterhchina/iptv)
+- [bestK/iptv](https://github.com/bestK/iptv)
+
+## 处理流程
+
+```
+下载 4 个源 (~18000 条)
+   ↓  tvg-id 为主键归一化频道名，名称正则兜底
+   ↓  剔除广告/购物/宗教/成人，剔除 CCTV 编号与 URL 不符的错标源
+   ↓  URL 跨源去重
+精选版：HTTP 探测 → 解析 master playlist → 拉首个 TS 分片
+   ↓  三级全过才保留（淘汰率约 40%）
+扩展版：HTTP 探测（快速过滤死链）
+   ↓
+dist/*.m3u + index.html
+```
+
+## 本地运行
+
+```bash
+# 完整流程（含扩展版检测，约 4-5 分钟）
+./update.sh
+
+# 只跑精选版（约 35 秒）
+python3 build_iptv.py
+python3 check.py output/all_sources.m3u --out check_all.json
+python3 deepcheck.py
+python3 finalize.py
+```
+
+## 目录说明
+
+| 路径 | 说明 |
+|---|---|
+| `build_iptv.py` | 合并/归一化/去重/广告过滤，输出候选 |
+| `check.py` | 一级 HTTP 探测 |
+| `deepcheck.py` | 二级深度校验（子列表 + 首分片） |
+| `finalize.py` | 生成精选版 m3u |
+| `build_extended.py` | 生成扩展版 m3u |
+| `gen_index.py` | 生成 Pages 首页 |
+| `update.sh` | 一键串联全流程 |
+| `dist/` | 输出目录，同时是 Pages 发布目录 |
+
+## 说明
+
+- 直播源由个人或第三方转播，随时可能失效，本项目只做聚合与校验，不托管任何流
+- 仅供学习研究，请勿用于商业用途，版权归各频道所有
+- 精选版做了三级验证，但 IPTV 源的半衰期通常只有数周，建议定期更新订阅

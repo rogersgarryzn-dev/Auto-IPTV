@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPTV 直播源 · 自动更新</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#0b0e14;color:#c9d1d9;line-height:1.6;padding:40px 20px;min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:26px;font-weight:650;color:#e6edf3;letter-spacing:-.02em}
+  .sub{color:#7d8590;font-size:14px;margin-top:8px}
+  .stats{display:flex;gap:28px;margin:26px 0 30px;padding:18px 22px;background:#11161f;
+    border:1px solid #21262d;border-radius:10px}
+  .stat b{display:block;font-size:22px;color:#58a6ff;font-weight:650}
+  .stat span{font-size:12px;color:#7d8590}
+  .card{display:block;text-decoration:none;background:#11161f;border:1px solid #21262d;
+    border-radius:10px;padding:16px 18px;margin-bottom:10px;transition:.15s ease}
+  .card:hover{border-color:#3d444d;background:#161b24;transform:translateY(-1px)}
+  .card.primary{border-left:3px solid #3fb950}
+  .card.warn{border-left:3px solid #d29922}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .name{color:#e6edf3;font-weight:600;font-size:15px}
+  .tag{font-size:11px;color:#8b949e;background:#21262d;padding:2px 8px;border-radius:20px;
+    white-space:nowrap;font-variant-numeric:tabular-nums}
+  .desc{color:#8b949e;font-size:13px;margin-top:6px}
+  .meta{color:#484f58;font-size:11px;margin-top:8px;font-family:ui-monospace,SFMono-Regular,monospace}
+  .note{margin-top:26px;padding:16px 18px;background:#11161f;border:1px solid #21262d;
+    border-radius:10px;font-size:13px;color:#8b949e}
+  .note b{color:#c9d1d9}
+  .note code{background:#21262d;padding:2px 6px;border-radius:4px;font-size:12px;color:#79c0ff}
+  .note ul{margin:8px 0 0 18px}
+  .note li{margin:4px 0}
+  footer{margin-top:28px;text-align:center;font-size:11px;color:#484f58}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IPTV 直播源</h1>
+  <div class="sub">每日自动采集、深度校验、去重后发布</div>
+
+  <div class="stats">
+    <div class="stat"><b>7,967</b><span>频道总数</span></div>
+    <div class="stat"><b>5</b><span>订阅文件</span></div>
+    <div class="stat"><b>12-10 14:56</b><span>更新时间 (UTC+8)</span></div>
+  </div>
+
+  
+    <a class="card primary" href="./iptv.m3u">
+      <div class="card-head">
+        <span class="name">完整版</span>
+        <span class="tag">86 频道</span>
+      </div>
+      <div class="desc">央视 + 省级卫视 + 港澳台，全部实测可播</div>
+      <div class="meta">iptv.m3u · 16.8 KB</div>
+    </a>
+    <a class="card " href="./cctv.m3u">
+      <div class="card-head">
+        <span class="name">央视专项</span>
+        <span class="tag">38 频道</span>
+      </div>
+      <div class="desc">CCTV 1-17、CCTV-8K、付费频道、CETV、CGTN</div>
+      <div class="meta">cctv.m3u · 7.8 KB</div>
+    </a>
+    <a class="card " href="./satellite.m3u">
+      <div class="card-head">
+        <span class="name">卫视专项</span>
+        <span class="tag">35 频道</span>
+      </div>
+      <div class="desc">全部省级卫视</div>
+      <div class="meta">satellite.m3u · 6.4 KB</div>
+    </a>
+    <a class="card " href="./hk_tw_mo.m3u">
+      <div class="card-head">
+        <span class="name">港澳台专项</span>
+        <span class="tag">13 频道</span>
+      </div>
+      <div class="desc">TVB、凤凰、台视、港台电视等</div>
+      <div class="meta">hk_tw_mo.m3u · 2.7 KB</div>
+    </a>
+    <a class="card warn" href="./extended.m3u">
+      <div class="card-head">
+        <span class="name">扩展版</span>
+        <span class="tag">7,795 频道</span>
+      </div>
+      <div class="desc">地方台 + 境外 + 音乐 + 成人，已过滤失效源</div>
+      <div class="meta">extended.m3u · 1.4 MB</div>
+    </a>
+
+  <div class="note">
+    <b>使用方法</b>
+    <ul>
+      <li>点击上方任意卡片下载，或在播放器中添加为「网络串流」</li>
+      <li>订阅地址：<code>https://你的用户名.github.io/仓库名/iptv.m3u</code></li>
+      <li>国内访问慢的话，把域名换成 <code>cdn.jsdelivr.net/gh/用户名/仓库名@main/dist/</code></li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <b>说明</b>
+    <ul>
+      <li>精选版经过「HTTP 探测 + 子列表 + 首分片」三级验证，只保留实测能播的源</li>
+      <li>扩展版包含约 1.1 万条源，虽已过滤失效链接，但冷门频道稳定性仍较低</li>
+      <li>直播源随时可能失效，建议定期回来取最新版本</li>
+    </ul>
+  </div>
+
+  <footer>仅供学习研究 · 版权归各频道所有 · 请勿用于商业用途</footer>
+</div>
+</body>
+</html>
