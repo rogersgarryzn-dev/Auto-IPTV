@@ -72,6 +72,15 @@ for r, ccs in REGION_MAP.items():
     for cc in ccs:
         CC2REGION[cc] = r
 
+# 大区 -> ASCII 文件名（URL 里带中文对部分播放器不友好）
+REGION_SLUG = {
+    "东亚": "east-asia", "东南亚": "southeast-asia", "南亚": "south-asia",
+    "中亚": "central-asia", "西亚": "west-asia", "欧洲": "europe",
+    "北美": "north-america", "中美洲加勒比": "central-america",
+    "南美": "south-america", "大洋洲": "oceania", "非洲": "africa",
+    "未知地区": "unknown", "其他": "other",
+}
+
 COUNTRY_CN = {
     "us": "美国", "uk": "英国", "in": "印度", "ru": "俄罗斯", "de": "德国",
     "it": "意大利", "fr": "法国", "es": "西班牙", "se": "瑞典", "br": "巴西",
@@ -247,10 +256,15 @@ def main():
     region_files = {}
     for region, items in sorted(intl_region.items(), key=lambda x: -len(x[1])):
         items = sorted(items, key=lambda x: x[0])
-        safe = re.sub(r"[^\w\u4e00-\u9fa5]", "_", region)
-        fn = f"region/{safe}.m3u"
-        p = os.path.join(EXT, fn)
-        region_files[fn] = (region, write_m3u(p, items, f"境外 · {region}"))
+        slug = REGION_SLUG.get(region) or re.sub(r"[^\w]", "_", region)
+        fn = f"region/{slug}.m3u"
+        region_files[fn] = (region, write_m3u(os.path.join(EXT, fn), items,
+                                             f"境外 · {region}"))
+        # 兼容旧的中文文件名订阅（内容相同，避免老用户断链）
+        legacy = re.sub(r"[^\w\u4e00-\u9fa5]", "_", region)
+        if legacy != slug:
+            write_m3u(os.path.join(EXT, f"region/{legacy}.m3u"), items,
+                      f"境外 · {region}")
 
     # ---- 4. 境外按国家（只保留频道数达阈值的）----
     country_files = {}

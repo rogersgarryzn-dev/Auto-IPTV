@@ -577,6 +577,8 @@ footer{{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
     p = os.path.join(DIST, "index.html")
     with open(p, "w", encoding="utf-8") as f:
         f.write(html)
+    # 阻止 GitHub Pages 跑 Jekyll，避免下划线开头的文件被忽略
+    open(os.path.join(DIST, ".nojekyll"), "w").close()
     print(f"  -> dist/index.html  {len(html):,} 字节")
     print(f"     精选 {total_ch} / 扩展 {n_ext} / 大区 {len(regions)}"
           f" / 国家 {len(countries)} / 共 {total_files} 个文件")
