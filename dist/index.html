@@ -3,725 +3,707 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IPTV 直播源 · 自动更新</title>
+<meta name="color-scheme" content="dark">
+<title>IPTV 直播源 · 每日自动更新</title>
+<meta name="description" content="央视、卫视、港澳台、境外频道，每日自动采集并校验的 IPTV 订阅源">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a9eff'/%3E%3Ctext x='16' y='22' font-size='14' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3ETV%3C/text%3E%3C/svg%3E">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:#0b0e14;color:#c9d1d9;line-height:1.6;padding:36px 18px 60px;min-height:100vh}
-  .wrap{max-width:880px;margin:0 auto}
-  h1{font-size:25px;font-weight:650;color:#e6edf3;letter-spacing:-.02em}
-  .sub{color:#7d8590;font-size:13px;margin-top:6px}
-  .stats{display:flex;gap:26px;margin:22px 0 26px;padding:16px 20px;background:#11161f;
-    border:1px solid #21262d;border-radius:10px;flex-wrap:wrap}
-  .stat b{display:block;font-size:21px;color:#58a6ff;font-weight:650;font-variant-numeric:tabular-nums}
-  .stat span{font-size:11px;color:#7d8590}
-  h2{font-size:13px;font-weight:600;color:#8b949e;text-transform:uppercase;
-    letter-spacing:.08em;margin:28px 0 10px;padding-bottom:7px;border-bottom:1px solid #21262d}
-  .card{display:block;text-decoration:none;background:#11161f;border:1px solid #21262d;
-    border-radius:9px;padding:13px 16px;margin-bottom:8px;transition:.15s ease}
-  .card:hover{border-color:#3d444d;background:#161b24;transform:translateY(-1px)}
-  .card.primary{border-left:3px solid #3fb950}
-  .card.warn{border-left:3px solid #d29922}
-  .card.sub{border-left:2px solid #1f6feb}
-  .card.tiny{padding:9px 13px;margin-bottom:6px;display:inline-block;
-    width:calc(50% - 4px);margin-right:6px;vertical-align:top}
-  .card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .name{color:#e6edf3;font-weight:600;font-size:14px}
-  .tiny .name{font-size:12.5px;font-weight:500}
-  .tag{font-size:11px;color:#8b949e;background:#21262d;padding:1px 7px;border-radius:20px;
-    white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0}
-  .desc{color:#8b949e;font-size:12.5px;margin-top:4px}
-  .meta{color:#3f4650;font-size:10.5px;margin-top:6px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .tiny .meta{display:none}
-  .note{margin-top:24px;padding:14px 16px;background:#11161f;border:1px solid #21262d;
-    border-radius:9px;font-size:12.5px;color:#8b949e}
-  .note b{color:#c9d1d9;font-size:13px}
-  .note code{background:#21262d;padding:1px 5px;border-radius:4px;font-size:11.5px;color:#79c0ff}
-  .note ul{margin:7px 0 0 17px}
-  .note li{margin:3px 0}
-  footer{margin-top:26px;text-align:center;font-size:10.5px;color:#3f4650}
-  @media(max-width:560px){.card.tiny{width:100%;margin-right:0}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0d12; --bg2:#0f141b; --card:#141a23; --card2:#1a212c;
+  --line:#232c38; --line2:#2d3745;
+  --tx:#e3e9f0; --tx2:#a3b0c2; --tx3:#7b8a9e;
+  --green:#3fb950; --blue:#4a9eff; --amber:#e0a536; --purple:#a371f7;
+  --cyan:#39d0d8; --pink:#f77fb0;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","Segoe UI","PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--tx); line-height:1.6;
+  -webkit-font-smoothing:antialiased; padding-bottom:70px;
+}
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(680px 400px at 12% -8%, rgba(74,158,255,.10), transparent 70%),
+    radial-gradient(600px 380px at 88% 4%, rgba(163,113,247,.08), transparent 70%);
+}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 18px}
+
+/* ---------- 顶栏 ---------- */
+.hero{padding:52px 0 30px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;
+  box-shadow:0 4px 14px rgba(74,158,255,.28)}
+h1{font-size:clamp(23px,4.2vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.hero p{color:var(--tx2);font-size:13.5px;margin-top:13px;max-width:560px}
+.hero-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.pill{font-size:11.5px;color:var(--tx2);background:var(--card);
+  border:1px solid var(--line);padding:3px 10px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:5px}
+.pill .dot{width:5px;height:5px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 6px var(--green);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- 首屏主操作 ---------- */
+.cta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.cta-main{display:inline-flex;align-items:center;gap:8px;font-family:inherit;
+  font-size:13.5px;font-weight:600;color:#06121f;cursor:pointer;
+  background:linear-gradient(135deg,#6cb4ff,#4a9eff);border:0;
+  padding:10px 18px;border-radius:9px;transition:.16s;
+  box-shadow:0 4px 16px rgba(74,158,255,.26)}
+.cta-main:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(74,158,255,.36)}
+.cta-main.done{background:linear-gradient(135deg,#5fd47a,#3fb950);color:#04240d}
+.cta-ghost{display:inline-flex;align-items:center;gap:8px;font-family:inherit;
+  font-size:13.5px;font-weight:500;color:var(--tx2);cursor:pointer;
+  background:var(--card);border:1px solid var(--line2);
+  padding:10px 18px;border-radius:9px;transition:.16s}
+.cta-ghost:hover{color:var(--tx);border-color:var(--blue);
+  background:rgba(74,158,255,.09)}
+.cta-ghost.done{color:var(--green);border-color:var(--green);
+  background:rgba(63,185,80,.11)}
+
+/* ---------- 数据条 ---------- */
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;margin:26px 0 4px}
+.metric{background:var(--bg2);padding:15px 12px;text-align:center}
+.metric b{display:block;font-size:clamp(17px,3vw,21px);font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.metric span{font-size:10.5px;color:var(--tx3);display:block;margin-top:1px}
+.metric:nth-child(1) b{color:var(--green)}
+.metric:nth-child(2) b{color:var(--blue)}
+.metric:nth-child(3) b{color:var(--purple)}
+.metric:nth-child(4) b{color:var(--cyan)}
+.metric:nth-child(5) b{color:var(--tx2);font-size:15px}
+
+/* ---------- 搜索 ---------- */
+.toolbar{position:sticky;top:0;z-index:20;padding:12px 0;margin:18px 0 4px;
+  background:linear-gradient(180deg,var(--bg) 72%,transparent);backdrop-filter:blur(8px)}
+.search{position:relative}
+.search input{width:100%;padding:11px 14px 11px 40px;font-size:14px;
+  background:var(--card);border:1px solid var(--line2);border-radius:10px;
+  color:var(--tx);outline:none;transition:.15s;font-family:inherit}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,158,255,.12)}
+.search input::placeholder{color:var(--tx3)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;stroke:var(--tx3);fill:none;stroke-width:2}
+#empty{display:none;text-align:center;color:var(--tx3);font-size:13px;padding:40px 0}
+
+/* ---------- 区块 ---------- */
+section{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:13px}
+.sec-head h2{font-size:14.5px;font-weight:640;letter-spacing:-.01em}
+.sec-head .hint{font-size:11.5px;color:var(--tx3)}
+.sec-head .line{flex:1;height:1px;background:var(--line)}
+
+/* ---------- 精选卡片 ---------- */
+.grid-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:15px 16px;transition:.16s ease;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--line2);transition:.16s}
+.card.primary::before{background:var(--green)}
+.card.warn::before{background:var(--amber)}
+.card:hover{border-color:var(--line2);background:var(--card2);transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.card-top{display:flex;align-items:center;gap:11px}
+.ico{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:grid;
+  place-items:center;font-size:12px;font-weight:700;letter-spacing:-.03em}
+.ico-tv{background:rgba(63,185,80,.14);color:var(--green)}
+.ico-cctv{background:rgba(74,158,255,.14);color:var(--blue)}
+.ico-sat{background:rgba(163,113,247,.14);color:var(--purple)}
+.ico-hk{background:rgba(57,208,216,.14);color:var(--cyan)}
+.ico-ext{background:rgba(224,165,54,.14);color:var(--amber)}
+.ico-core{background:rgba(63,185,80,.14);color:var(--green)}
+.ico-local{background:rgba(247,127,176,.14);color:var(--pink)}
+.ico-intl{background:rgba(74,158,255,.14);color:var(--blue)}
+.ico-music{background:rgba(163,113,247,.14);color:var(--purple)}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:14.5px;font-weight:620;letter-spacing:-.01em}
+.card-title p{font-size:11.5px;color:var(--tx3);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:11px;font-weight:600;color:var(--tx2);background:var(--card2);
+  border:1px solid var(--line2);padding:2px 8px;border-radius:20px;
+  font-variant-numeric:tabular-nums;flex-shrink:0}
+.badge.sm{font-size:10px;padding:1px 6px;margin-left:6px}
+.card-bot{display:flex;align-items:center;gap:8px;margin-top:12px;
+  padding-top:11px;border-top:1px solid var(--line)}
+.fname{font-size:11px;color:var(--tx3);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsize{font-size:10.5px;color:var(--tx3)}
+.card-note{font-size:11px;color:var(--tx3);margin-top:8px}
+.btn-copy{font-size:11.5px;font-family:inherit;color:var(--tx2);background:var(--card2);
+  border:1px solid var(--line2);padding:6px 12px;border-radius:7px;cursor:pointer;
+  transition:.14s;white-space:nowrap;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn-copy:hover{color:var(--tx);border-color:var(--blue);background:rgba(74,158,255,.1)}
+.btn-copy.done{color:var(--green);border-color:var(--green);
+  background:rgba(63,185,80,.12)}
+.btn-copy.mini{padding:5px 10px;font-size:11px}
+
+/* ---------- 分类 ---------- */
+.grid-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px}
+.cat{display:flex;align-items:center;gap:11px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:12px 13px;transition:.16s}
+.cat:hover{border-color:var(--line2);background:var(--card2)}
+.cat-body{flex:1;min-width:0}
+.cat-body h3{font-size:13.5px;font-weight:600;display:flex;align-items:center}
+.cat-body p{font-size:11px;color:var(--tx3);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 大区 ---------- */
+.grid-region{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px}
+.region{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 13px;transition:.16s}
+.region:hover{border-color:var(--line2);background:var(--card2)}
+.r-tag{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--tx3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.region h3{font-size:13.5px;font-weight:600;margin-top:2px}
+.r-foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+
+/* ---------- 国家 chips ---------- */
+.cgroup{margin-bottom:16px}
+.cgroup-head{display:flex;align-items:baseline;gap:9px;margin-bottom:8px}
+.cgroup-name{font-size:12px;font-weight:600;color:var(--tx2)}
+.cgroup-count{font-size:10.5px;color:var(--tx3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:inherit;font-size:12px;color:var(--tx2);background:var(--card);
+  border:1px solid var(--line);padding:5px 10px;border-radius:8px;cursor:pointer;
+  transition:.14s;display:inline-flex;align-items:center;gap:6px}
+.chip span{font-size:10px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.chip:hover{color:var(--tx);border-color:var(--blue);background:rgba(74,158,255,.09)}
+.chip:hover span{color:var(--blue)}
+.chip.done{color:var(--green);border-color:var(--green);background:rgba(63,185,80,.1)}
+.chip.done span{color:var(--green)}
+
+/* ---------- 说明 ---------- */
+.info{margin-top:34px;padding:17px 19px;background:var(--bg2);
+  border:1px solid var(--line);border-radius:12px;font-size:12.5px;color:var(--tx2)}
+.info h4{font-size:12.5px;font-weight:640;color:var(--tx);margin-bottom:9px;
+  display:flex;align-items:center;gap:7px}
+.info ul{margin:0 0 0 16px}
+.info li{margin:4px 0;line-height:1.65}
+.info code{background:var(--card2);padding:1.5px 5px;border-radius:4px;
+  font-size:11.5px;color:var(--blue);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.info .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;
+  margin-top:10px;font-size:11.5px}
+.info .kv dt{color:var(--tx3)}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+  text-align:center;font-size:11px;color:var(--tx3);line-height:1.8}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,18px);
+  background:#1c2532;border:1px solid var(--line2);color:var(--tx);
+  font-size:12.5px;padding:9px 18px;border-radius:9px;opacity:0;
+  pointer-events:none;transition:.22s;z-index:100;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:92vw;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:720px){
+  .hero{padding:34px 0 22px}
+  .metrics{grid-template-columns:repeat(3,1fr)}
+  .metric:nth-child(4){grid-column:1/2}
+  .metric:nth-child(5){grid-column:2/4}
+  .grid-main{grid-template-columns:1fr}
+  .grid-cat{grid-template-columns:1fr}
+  .grid-region{grid-template-columns:repeat(2,1fr)}
+  .card-bot .fname{font-size:10px}
+  /* 触控目标不小于 36px */
+  .btn-copy{padding:9px 13px;font-size:12px;min-height:36px;
+    display:inline-flex;align-items:center}
+  .btn-copy.mini{padding:7px 11px;min-height:32px}
+  .chip{padding:9px 12px;min-height:38px;font-size:12.5px}
+  .cta{gap:8px}
+  .cta-main,.cta-ghost{flex:1;justify-content:center;min-height:44px;font-size:13px}
+  .search input{padding:12px 14px 12px 40px;font-size:15px}
+}
+@media(max-width:400px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metric:nth-child(5){grid-column:span 2}
+  .cta-main,.cta-ghost{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
+<div class="bg-glow"></div>
 <div class="wrap">
-  <h1>IPTV 直播源</h1>
-  <div class="sub">每日自动采集 · 三级可用性校验 · 自动去重</div>
 
-  <div class="stats">
-    <div class="stat"><b>87</b><span>精选频道</span></div>
-    <div class="stat"><b>8,009</b><span>扩展版总源</span></div>
-    <div class="stat"><b>13</b><span>境外大区</span></div>
-    <div class="stat"><b>57</b><span>境外国家</span></div>
-    <div class="stat"><b>12-10 16:18</b><span>更新 (UTC+8)</span></div>
+  <header class="hero">
+    <div class="brand">
+      <span class="logo">TV</span>
+      <h1>IPTV 直播源</h1>
+    </div>
+    <p>每日自动采集多个公开源，经频道归一化、跨源去重与三级可用性校验后发布。
+       精选版只保留实测可播放的源。</p>
+    <div class="hero-badges">
+      <span class="pill"><span class="dot"></span>每日 03:00 自动更新</span>
+      <span class="pill">三级校验</span>
+      <span class="pill">75 个订阅文件</span>
+      <span class="pill">EPG 已配置</span>
+    </div>
+    <div class="cta">
+      <button class="cta-main" data-copy="iptv.m3u">一键复制精选订阅</button>
+      <button class="cta-ghost" data-copy="extended.m3u">复制扩展版全量</button>
+    </div>
+  </header>
+
+  <div class="metrics">
+    <div class="metric"><b>87</b><span>精选频道</span></div>
+    <div class="metric"><b>8,009</b><span>扩展版源</span></div>
+    <div class="metric"><b>13</b><span>境外大区</span></div>
+    <div class="metric"><b>57</b><span>境外国家</span></div>
+    <div class="metric"><b>12-10 16:28</b><span>更新 UTC+8</span></div>
   </div>
 
-  <h2>精选版 · 全部实测可播</h2>
-  
-    <a class="card primary" href="./iptv.m3u">
-      <div class="card-head">
-        <span class="name">完整版</span>
-        <span class="tag">87</span>
-      </div>
-      <div class="desc">央视 + 省级卫视 + 港澳台，三级校验全部可播</div>
-      <div class="meta">iptv.m3u · 17.0 KB</div>
-    </a>
-    <a class="card " href="./cctv.m3u">
-      <div class="card-head">
-        <span class="name">央视专项</span>
-        <span class="tag">38</span>
-      </div>
-      <div class="desc">CCTV 1-17、CCTV-8K、付费频道、CETV、CGTN</div>
-      <div class="meta">cctv.m3u · 7.8 KB</div>
-    </a>
-    <a class="card " href="./satellite.m3u">
-      <div class="card-head">
-        <span class="name">卫视专项</span>
-        <span class="tag">35</span>
-      </div>
-      <div class="desc">全部省级卫视</div>
-      <div class="meta">satellite.m3u · 6.4 KB</div>
-    </a>
-    <a class="card " href="./hk_tw_mo.m3u">
-      <div class="card-head">
-        <span class="name">港澳台专项</span>
-        <span class="tag">14</span>
-      </div>
-      <div class="desc">TVB、凤凰、台视、港台电视等</div>
-      <div class="meta">hk_tw_mo.m3u · 2.9 KB</div>
-    </a>
-    <a class="card warn" href="./extended.m3u">
-      <div class="card-head">
-        <span class="name">扩展版全量</span>
-        <span class="tag">8,009</span>
-      </div>
-      <div class="desc">地方台 + 境外 + 音乐，约 8 千条合并</div>
-      <div class="meta">extended.m3u · 1.5 MB</div>
-    </a>
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索频道类型或国家，例如「央视」「美国」「香港」" autocomplete="off">
+    </div>
+  </div>
 
-  <h2>扩展版 · 按类别</h2>
-  
-    <a class="card sub" href="./ext/core.m3u">
-      <div class="card-head">
-        <span class="name">精选频道</span>
-        <span class="tag">133</span>
-      </div>
-      <div class="desc">央视 + 卫视 + 港澳台</div>
-      <div class="meta">core.m3u · 20.7 KB</div>
-    </a>
-    <a class="card sub" href="./ext/local.m3u">
-      <div class="card-head">
-        <span class="name">地方台</span>
-        <span class="tag">139</span>
-      </div>
-      <div class="desc">市县级地方台</div>
-      <div class="meta">local.m3u · 24.3 KB</div>
-    </a>
-    <a class="card sub" href="./ext/intl.m3u">
-      <div class="card-head">
-        <span class="name">境外频道</span>
-        <span class="tag">7,162</span>
-      </div>
-      <div class="desc">各国综合/新闻/电影/体育</div>
-      <div class="meta">intl.m3u · 1.3 MB</div>
-    </a>
-    <a class="card sub" href="./ext/music.m3u">
-      <div class="card-head">
-        <span class="name">音乐频道</span>
-        <span class="tag">575</span>
-      </div>
-      <div class="desc">音乐与 MV</div>
-      <div class="meta">music.m3u · 103.6 KB</div>
-    </a>
+  <p id="empty">没有匹配的结果</p>
 
-  <h2>扩展版 · 境外按大区</h2>
-  
-    <a class="card tiny" href="./ext/region/欧洲.m3u">
-      <div class="card-head">
-        <span class="name">欧洲</span>
-        <span class="tag">2,380</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">欧洲.m3u · 473.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/北美.m3u">
-      <div class="card-head">
-        <span class="name">北美</span>
-        <span class="tag">1,718</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">北美.m3u · 330.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/南美.m3u">
-      <div class="card-head">
-        <span class="name">南美</span>
-        <span class="tag">748</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">南美.m3u · 128.5 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/南亚.m3u">
-      <div class="card-head">
-        <span class="name">南亚</span>
-        <span class="tag">642</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">南亚.m3u · 146.8 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/西亚.m3u">
-      <div class="card-head">
-        <span class="name">西亚</span>
-        <span class="tag">439</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">西亚.m3u · 78.8 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/中美洲加勒比.m3u">
-      <div class="card-head">
-        <span class="name">中美洲加勒比</span>
-        <span class="tag">331</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">中美洲加勒比.m3u · 58.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/未知地区.m3u">
-      <div class="card-head">
-        <span class="name">未知地区</span>
-        <span class="tag">323</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">未知地区.m3u · 53.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/东南亚.m3u">
-      <div class="card-head">
-        <span class="name">东南亚</span>
-        <span class="tag">280</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">东南亚.m3u · 52.7 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/非洲.m3u">
-      <div class="card-head">
-        <span class="name">非洲</span>
-        <span class="tag">145</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">非洲.m3u · 24.2 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/东亚.m3u">
-      <div class="card-head">
-        <span class="name">东亚</span>
-        <span class="tag">94</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">东亚.m3u · 17.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/大洋洲.m3u">
-      <div class="card-head">
-        <span class="name">大洋洲</span>
-        <span class="tag">36</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">大洋洲.m3u · 6.5 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/中亚.m3u">
-      <div class="card-head">
-        <span class="name">中亚</span>
-        <span class="tag">24</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">中亚.m3u · 3.8 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/region/其他.m3u">
-      <div class="card-head">
-        <span class="name">其他</span>
-        <span class="tag">2</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">其他.m3u · 420 B</div>
-    </a>
+  <section data-sec>
+    <div class="sec-head"><h2>精选版</h2>
+      <span class="hint">全部实测可播</span><span class="line"></span></div>
+    <div class="grid-main">
+      <article class="card primary" data-search="完整版 央视 + 卫视 + 港澳台 iptv.m3u 全部 推荐 cctv 卫视 香港 澳门 台湾 tvb 凤凰 翡翠 明珠 cgtn">
+        <div class="card-top">
+          <span class="ico ico-tv">T</span>
+          <div class="card-title">
+            <h3>完整版</h3>
+            <p>央视 + 卫视 + 港澳台</p>
+          </div>
+          <span class="badge">87</span>
+        </div>
+        <div class="card-bot">
+          <span class="fname">iptv.m3u</span>
+          <span class="fsize">17.0 KB</span>
+          <button class="btn-copy" data-copy="iptv.m3u" title="复制订阅地址">复制</button>
+        </div>
+        <p class="card-note">三级校验 · 全部实测可播</p>
+      </article>
+      <article class="card " data-search="央视专项 CCTV 1-17 / 4K / 8K cctv.m3u cctv 央视 中央 综合 财经 综艺 体育 电影 军事 农业 少儿 cetv cgtn 4k 8k">
+        <div class="card-top">
+          <span class="ico ico-cctv">C</span>
+          <div class="card-title">
+            <h3>央视专项</h3>
+            <p>CCTV 1-17 / 4K / 8K</p>
+          </div>
+          <span class="badge">38</span>
+        </div>
+        <div class="card-bot">
+          <span class="fname">cctv.m3u</span>
+          <span class="fsize">7.8 KB</span>
+          <button class="btn-copy" data-copy="cctv.m3u" title="复制订阅地址">复制</button>
+        </div>
+        <p class="card-note">CETV、CGTN 全套</p>
+      </article>
+      <article class="card " data-search="卫视专项 全国省级卫视 satellite.m3u 卫视 省级 湖南 浙江 东方 江苏 北京 广东 深圳 安徽 山东 湖北 四川 天津">
+        <div class="card-top">
+          <span class="ico ico-sat">S</span>
+          <div class="card-title">
+            <h3>卫视专项</h3>
+            <p>全国省级卫视</p>
+          </div>
+          <span class="badge">35</span>
+        </div>
+        <div class="card-bot">
+          <span class="fname">satellite.m3u</span>
+          <span class="fsize">6.4 KB</span>
+          <button class="btn-copy" data-copy="satellite.m3u" title="复制订阅地址">复制</button>
+        </div>
+        <p class="card-note">34 个省级台</p>
+      </article>
+      <article class="card " data-search="港澳台 TVB / 凤凰 / 台视 hk_tw_mo.m3u 香港 澳门 台湾 hk tw mo tvb 凤凰 翡翠 明珠 台视 中视 华视 民视 澳视 无线">
+        <div class="card-top">
+          <span class="ico ico-hk">H</span>
+          <div class="card-title">
+            <h3>港澳台</h3>
+            <p>TVB / 凤凰 / 台视</p>
+          </div>
+          <span class="badge">14</span>
+        </div>
+        <div class="card-bot">
+          <span class="fname">hk_tw_mo.m3u</span>
+          <span class="fsize">2.9 KB</span>
+          <button class="btn-copy" data-copy="hk_tw_mo.m3u" title="复制订阅地址">复制</button>
+        </div>
+        <p class="card-note">港台电视、澳视</p>
+      </article>
+      <article class="card warn" data-search="扩展版全量 地方台 + 境外 + 音乐 extended.m3u 扩展 全部 地方 境外 国际 音乐 城市 县市">
+        <div class="card-top">
+          <span class="ico ico-ext">E</span>
+          <div class="card-title">
+            <h3>扩展版全量</h3>
+            <p>地方台 + 境外 + 音乐</p>
+          </div>
+          <span class="badge">8,009</span>
+        </div>
+        <div class="card-bot">
+          <span class="fname">extended.m3u</span>
+          <span class="fsize">1.5 MB</span>
+          <button class="btn-copy" data-copy="extended.m3u" title="复制订阅地址">复制</button>
+        </div>
+        <p class="card-note">约 8 千条合并订阅</p>
+      </article></div>
+  </section>
 
-  <h2>扩展版 · 境外按国家</h2>
-  
-    <a class="card tiny" href="./ext/country/us.m3u">
-      <div class="card-head">
-        <span class="name">美国(us)</span>
-        <span class="tag">1,557</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">us.m3u · 300.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/in.m3u">
-      <div class="card-head">
-        <span class="name">印度(in)</span>
-        <span class="tag">588</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">in.m3u · 137.2 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/de.m3u">
-      <div class="card-head">
-        <span class="name">德国(de)</span>
-        <span class="tag">306</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">de.m3u · 61.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/se.m3u">
-      <div class="card-head">
-        <span class="name">瑞典(se)</span>
-        <span class="tag">258</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">se.m3u · 50.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ru.m3u">
-      <div class="card-head">
-        <span class="name">俄罗斯(ru)</span>
-        <span class="tag">242</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ru.m3u · 42.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/es.m3u">
-      <div class="card-head">
-        <span class="name">西班牙(es)</span>
-        <span class="tag">182</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">es.m3u · 35.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/do.m3u">
-      <div class="card-head">
-        <span class="name">多米尼加(do)</span>
-        <span class="tag">181</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">do.m3u · 32.2 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/it.m3u">
-      <div class="card-head">
-        <span class="name">意大利(it)</span>
-        <span class="tag">176</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">it.m3u · 34.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ro.m3u">
-      <div class="card-head">
-        <span class="name">罗马尼亚(ro)</span>
-        <span class="tag">164</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ro.m3u · 32.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/fr.m3u">
-      <div class="card-head">
-        <span class="name">法国(fr)</span>
-        <span class="tag">144</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">fr.m3u · 28.3 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/cl.m3u">
-      <div class="card-head">
-        <span class="name">智利(cl)</span>
-        <span class="tag">139</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">cl.m3u · 23.2 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/pl.m3u">
-      <div class="card-head">
-        <span class="name">波兰(pl)</span>
-        <span class="tag">133</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">pl.m3u · 28.8 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/tr.m3u">
-      <div class="card-head">
-        <span class="name">土耳其(tr)</span>
-        <span class="tag">125</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">tr.m3u · 22.3 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/br.m3u">
-      <div class="card-head">
-        <span class="name">巴西(br)</span>
-        <span class="tag">122</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">br.m3u · 22.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ar.m3u">
-      <div class="card-head">
-        <span class="name">阿根廷(ar)</span>
-        <span class="tag">116</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ar.m3u · 21.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/pe.m3u">
-      <div class="card-head">
-        <span class="name">秘鲁(pe)</span>
-        <span class="tag">115</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">pe.m3u · 20.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/nl.m3u">
-      <div class="card-head">
-        <span class="name">荷兰(nl)</span>
-        <span class="tag">106</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">nl.m3u · 19.3 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/hu.m3u">
-      <div class="card-head">
-        <span class="name">匈牙利(hu)</span>
-        <span class="tag">104</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">hu.m3u · 25.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/uk.m3u">
-      <div class="card-head">
-        <span class="name">英国(uk)</span>
-        <span class="tag">104</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">uk.m3u · 23.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/mx.m3u">
-      <div class="card-head">
-        <span class="name">墨西哥(mx)</span>
-        <span class="tag">97</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">mx.m3u · 17.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/id.m3u">
-      <div class="card-head">
-        <span class="name">印尼(id)</span>
-        <span class="tag">93</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">id.m3u · 19.7 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ir.m3u">
-      <div class="card-head">
-        <span class="name">伊朗(ir)</span>
-        <span class="tag">92</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ir.m3u · 16.5 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/vn.m3u">
-      <div class="card-head">
-        <span class="name">越南(vn)</span>
-        <span class="tag">82</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">vn.m3u · 14.8 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/co.m3u">
-      <div class="card-head">
-        <span class="name">哥伦比亚(co)</span>
-        <span class="tag">72</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">co.m3u · 11.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/cz.m3u">
-      <div class="card-head">
-        <span class="name">捷克(cz)</span>
-        <span class="tag">71</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">cz.m3u · 17.5 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ca.m3u">
-      <div class="card-head">
-        <span class="name">加拿大(ca)</span>
-        <span class="tag">64</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ca.m3u · 12.5 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/gr.m3u">
-      <div class="card-head">
-        <span class="name">希腊(gr)</span>
-        <span class="tag">57</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">gr.m3u · 9.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ve.m3u">
-      <div class="card-head">
-        <span class="name">委内瑞拉(ve)</span>
-        <span class="tag">52</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ve.m3u · 9.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ua.m3u">
-      <div class="card-head">
-        <span class="name">乌克兰(ua)</span>
-        <span class="tag">51</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ua.m3u · 11.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/th.m3u">
-      <div class="card-head">
-        <span class="name">泰国(th)</span>
-        <span class="tag">51</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">th.m3u · 8.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/bo.m3u">
-      <div class="card-head">
-        <span class="name">BO(bo)</span>
-        <span class="tag">48</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">bo.m3u · 8.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ec.m3u">
-      <div class="card-head">
-        <span class="name">厄瓜多尔(ec)</span>
-        <span class="tag">45</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ec.m3u · 7.3 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/il.m3u">
-      <div class="card-head">
-        <span class="name">以色列(il)</span>
-        <span class="tag">36</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">il.m3u · 7.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/kr.m3u">
-      <div class="card-head">
-        <span class="name">韩国(kr)</span>
-        <span class="tag">34</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">kr.m3u · 5.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/cn.m3u">
-      <div class="card-head">
-        <span class="name">中国(cn)</span>
-        <span class="tag">34</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">cn.m3u · 5.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/sk.m3u">
-      <div class="card-head">
-        <span class="name">SK(sk)</span>
-        <span class="tag">33</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">sk.m3u · 6.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/iq.m3u">
-      <div class="card-head">
-        <span class="name">伊拉克(iq)</span>
-        <span class="tag">33</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">iq.m3u · 5.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/hn.m3u">
-      <div class="card-head">
-        <span class="name">HN(hn)</span>
-        <span class="tag">33</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">hn.m3u · 5.8 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/cr.m3u">
-      <div class="card-head">
-        <span class="name">CR(cr)</span>
-        <span class="tag">32</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">cr.m3u · 5.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/py.m3u">
-      <div class="card-head">
-        <span class="name">PY(py)</span>
-        <span class="tag">31</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">py.m3u · 5.2 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/au.m3u">
-      <div class="card-head">
-        <span class="name">澳大利亚(au)</span>
-        <span class="tag">29</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">au.m3u · 5.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/gt.m3u">
-      <div class="card-head">
-        <span class="name">GT(gt)</span>
-        <span class="tag">26</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">gt.m3u · 5.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/at.m3u">
-      <div class="card-head">
-        <span class="name">奥地利(at)</span>
-        <span class="tag">26</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">at.m3u · 6.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/pk.m3u">
-      <div class="card-head">
-        <span class="name">巴基斯坦(pk)</span>
-        <span class="tag">23</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">pk.m3u · 4.1 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ae.m3u">
-      <div class="card-head">
-        <span class="name">阿联酋(ae)</span>
-        <span class="tag">23</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ae.m3u · 5.2 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/pt.m3u">
-      <div class="card-head">
-        <span class="name">葡萄牙(pt)</span>
-        <span class="tag">21</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">pt.m3u · 5.3 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/rs.m3u">
-      <div class="card-head">
-        <span class="name">RS(rs)</span>
-        <span class="tag">21</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">rs.m3u · 3.4 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/bg.m3u">
-      <div class="card-head">
-        <span class="name">保加利亚(bg)</span>
-        <span class="tag">20</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">bg.m3u · 3.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ng.m3u">
-      <div class="card-head">
-        <span class="name">尼日利亚(ng)</span>
-        <span class="tag">20</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ng.m3u · 3.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ch.m3u">
-      <div class="card-head">
-        <span class="name">瑞士(ch)</span>
-        <span class="tag">19</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ch.m3u · 3.6 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/kh.m3u">
-      <div class="card-head">
-        <span class="name">KH(kh)</span>
-        <span class="tag">18</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">kh.m3u · 2.9 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/be.m3u">
-      <div class="card-head">
-        <span class="name">比利时(be)</span>
-        <span class="tag">16</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">be.m3u · 2.8 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/by.m3u">
-      <div class="card-head">
-        <span class="name">BY(by)</span>
-        <span class="tag">16</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">by.m3u · 3.7 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/ps.m3u">
-      <div class="card-head">
-        <span class="name">PS(ps)</span>
-        <span class="tag">15</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">ps.m3u · 3.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/sa.m3u">
-      <div class="card-head">
-        <span class="name">沙特(sa)</span>
-        <span class="tag">15</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">sa.m3u · 3.0 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/qa.m3u">
-      <div class="card-head">
-        <span class="name">QA(qa)</span>
-        <span class="tag">15</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">qa.m3u · 2.5 KB</div>
-    </a>
-    <a class="card tiny" href="./ext/country/jo.m3u">
-      <div class="card-head">
-        <span class="name">JO(jo)</span>
-        <span class="tag">15</span>
-      </div>
-      <div class="desc"></div>
-      <div class="meta">jo.m3u · 2.5 KB</div>
-    </a>
+  <section data-sec>
+    <div class="sec-head"><h2>扩展版 · 分类</h2>
+      <span class="hint">按内容类型</span><span class="line"></span></div>
+    <div class="grid-cat">
+      <article class="cat" data-search="精选频道 央视 / 卫视 / 港澳台 精选频道">
+        <span class="ico ico-core">C</span>
+        <div class="cat-body">
+          <h3>精选频道<span class="badge sm">133</span></h3>
+          <p>央视 / 卫视 / 港澳台</p>
+        </div>
+        <button class="btn-copy" data-copy="ext/core.m3u" title="复制订阅地址">复制</button>
+      </article>
+      <article class="cat" data-search="地方台 市县级新闻综合 地方台">
+        <span class="ico ico-local">L</span>
+        <div class="cat-body">
+          <h3>地方台<span class="badge sm">139</span></h3>
+          <p>市县级新闻综合</p>
+        </div>
+        <button class="btn-copy" data-copy="ext/local.m3u" title="复制订阅地址">复制</button>
+      </article>
+      <article class="cat" data-search="境外频道 各国综合 / 新闻 / 电影 境外频道">
+        <span class="ico ico-intl">I</span>
+        <div class="cat-body">
+          <h3>境外频道<span class="badge sm">7,162</span></h3>
+          <p>各国综合 / 新闻 / 电影</p>
+        </div>
+        <button class="btn-copy" data-copy="ext/intl.m3u" title="复制订阅地址">复制</button>
+      </article>
+      <article class="cat" data-search="音乐频道 音乐与 MV 音乐频道">
+        <span class="ico ico-music">M</span>
+        <div class="cat-body">
+          <h3>音乐频道<span class="badge sm">575</span></h3>
+          <p>音乐与 MV</p>
+        </div>
+        <button class="btn-copy" data-copy="ext/music.m3u" title="复制订阅地址">复制</button>
+      </article></div>
+  </section>
 
-  <div class="note">
-    <b>订阅方式</b>
+  <section data-sec>
+    <div class="sec-head"><h2>境外 · 按大区</h2>
+      <span class="hint">13 个区域</span><span class="line"></span></div>
+    <div class="grid-region">
+      <article class="region" data-search="欧洲 EU">
+        <span class="r-tag">EU</span>
+        <h3>欧洲</h3>
+        <div class="r-foot">
+          <span class="badge sm">2,380</span>
+          <button class="btn-copy mini" data-copy="ext/region/欧洲.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="北美 NA">
+        <span class="r-tag">NA</span>
+        <h3>北美</h3>
+        <div class="r-foot">
+          <span class="badge sm">1,718</span>
+          <button class="btn-copy mini" data-copy="ext/region/北美.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="南美 LATAM">
+        <span class="r-tag">LATAM</span>
+        <h3>南美</h3>
+        <div class="r-foot">
+          <span class="badge sm">748</span>
+          <button class="btn-copy mini" data-copy="ext/region/南美.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="南亚 SA">
+        <span class="r-tag">SA</span>
+        <h3>南亚</h3>
+        <div class="r-foot">
+          <span class="badge sm">642</span>
+          <button class="btn-copy mini" data-copy="ext/region/南亚.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="西亚 WA">
+        <span class="r-tag">WA</span>
+        <h3>西亚</h3>
+        <div class="r-foot">
+          <span class="badge sm">439</span>
+          <button class="btn-copy mini" data-copy="ext/region/西亚.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="中美洲加勒比 CA-C">
+        <span class="r-tag">CA-C</span>
+        <h3>中美洲加勒比</h3>
+        <div class="r-foot">
+          <span class="badge sm">331</span>
+          <button class="btn-copy mini" data-copy="ext/region/中美洲加勒比.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="未知地区 N/A">
+        <span class="r-tag">N/A</span>
+        <h3>未知地区</h3>
+        <div class="r-foot">
+          <span class="badge sm">323</span>
+          <button class="btn-copy mini" data-copy="ext/region/未知地区.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="东南亚 SEA">
+        <span class="r-tag">SEA</span>
+        <h3>东南亚</h3>
+        <div class="r-foot">
+          <span class="badge sm">280</span>
+          <button class="btn-copy mini" data-copy="ext/region/东南亚.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="非洲 AF">
+        <span class="r-tag">AF</span>
+        <h3>非洲</h3>
+        <div class="r-foot">
+          <span class="badge sm">145</span>
+          <button class="btn-copy mini" data-copy="ext/region/非洲.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="东亚 EA">
+        <span class="r-tag">EA</span>
+        <h3>东亚</h3>
+        <div class="r-foot">
+          <span class="badge sm">94</span>
+          <button class="btn-copy mini" data-copy="ext/region/东亚.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="大洋洲 OC">
+        <span class="r-tag">OC</span>
+        <h3>大洋洲</h3>
+        <div class="r-foot">
+          <span class="badge sm">36</span>
+          <button class="btn-copy mini" data-copy="ext/region/大洋洲.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="中亚 CA">
+        <span class="r-tag">CA</span>
+        <h3>中亚</h3>
+        <div class="r-foot">
+          <span class="badge sm">24</span>
+          <button class="btn-copy mini" data-copy="ext/region/中亚.m3u" title="复制">复制</button>
+        </div>
+      </article>
+      <article class="region" data-search="其他 ETC">
+        <span class="r-tag">ETC</span>
+        <h3>其他</h3>
+        <div class="r-foot">
+          <span class="badge sm">2</span>
+          <button class="btn-copy mini" data-copy="ext/region/其他.m3u" title="复制">复制</button>
+        </div>
+      </article></div>
+  </section>
+
+  <section data-sec>
+    <div class="sec-head"><h2>境外 · 按国家</h2>
+      <span class="hint">57 个国家，点击即复制</span><span class="line"></span></div>
+    
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">东亚</span>
+          <span class="cgroup-count">2 个国家 / 68 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/kr.m3u" data-search="韩国 kr KR 东亚" title="韩国 · 34 个频道">韩国<span>34</span></button><button class="chip" data-copy="ext/country/cn.m3u" data-search="中国 cn CN 东亚" title="中国 · 34 个频道">中国<span>34</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">东南亚</span>
+          <span class="cgroup-count">4 个国家 / 244 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/id.m3u" data-search="印尼 id ID 东南亚" title="印尼 · 93 个频道">印尼<span>93</span></button><button class="chip" data-copy="ext/country/vn.m3u" data-search="越南 vn VN 东南亚" title="越南 · 82 个频道">越南<span>82</span></button><button class="chip" data-copy="ext/country/th.m3u" data-search="泰国 th TH 东南亚" title="泰国 · 51 个频道">泰国<span>51</span></button><button class="chip" data-copy="ext/country/kh.m3u" data-search="KH kh KH 东南亚" title="KH · 18 个频道">KH<span>18</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">南亚</span>
+          <span class="cgroup-count">2 个国家 / 611 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/in.m3u" data-search="印度 in IN 南亚" title="印度 · 588 个频道">印度<span>588</span></button><button class="chip" data-copy="ext/country/pk.m3u" data-search="巴基斯坦 pk PK 南亚" title="巴基斯坦 · 23 个频道">巴基斯坦<span>23</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">西亚</span>
+          <span class="cgroup-count">9 个国家 / 369 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/tr.m3u" data-search="土耳其 tr TR 西亚" title="土耳其 · 125 个频道">土耳其<span>125</span></button><button class="chip" data-copy="ext/country/ir.m3u" data-search="伊朗 ir IR 西亚" title="伊朗 · 92 个频道">伊朗<span>92</span></button><button class="chip" data-copy="ext/country/il.m3u" data-search="以色列 il IL 西亚" title="以色列 · 36 个频道">以色列<span>36</span></button><button class="chip" data-copy="ext/country/iq.m3u" data-search="伊拉克 iq IQ 西亚" title="伊拉克 · 33 个频道">伊拉克<span>33</span></button><button class="chip" data-copy="ext/country/ae.m3u" data-search="阿联酋 ae AE 西亚" title="阿联酋 · 23 个频道">阿联酋<span>23</span></button><button class="chip" data-copy="ext/country/ps.m3u" data-search="PS ps PS 西亚" title="PS · 15 个频道">PS<span>15</span></button><button class="chip" data-copy="ext/country/sa.m3u" data-search="沙特 sa SA 西亚" title="沙特 · 15 个频道">沙特<span>15</span></button><button class="chip" data-copy="ext/country/qa.m3u" data-search="QA qa QA 西亚" title="QA · 15 个频道">QA<span>15</span></button><button class="chip" data-copy="ext/country/jo.m3u" data-search="JO jo JO 西亚" title="JO · 15 个频道">JO<span>15</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">欧洲</span>
+          <span class="cgroup-count">21 个国家 / 2,250 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/de.m3u" data-search="德国 de DE 欧洲" title="德国 · 306 个频道">德国<span>306</span></button><button class="chip" data-copy="ext/country/se.m3u" data-search="瑞典 se SE 欧洲" title="瑞典 · 258 个频道">瑞典<span>258</span></button><button class="chip" data-copy="ext/country/ru.m3u" data-search="俄罗斯 ru RU 欧洲" title="俄罗斯 · 242 个频道">俄罗斯<span>242</span></button><button class="chip" data-copy="ext/country/es.m3u" data-search="西班牙 es ES 欧洲" title="西班牙 · 182 个频道">西班牙<span>182</span></button><button class="chip" data-copy="ext/country/it.m3u" data-search="意大利 it IT 欧洲" title="意大利 · 176 个频道">意大利<span>176</span></button><button class="chip" data-copy="ext/country/ro.m3u" data-search="罗马尼亚 ro RO 欧洲" title="罗马尼亚 · 164 个频道">罗马尼亚<span>164</span></button><button class="chip" data-copy="ext/country/fr.m3u" data-search="法国 fr FR 欧洲" title="法国 · 144 个频道">法国<span>144</span></button><button class="chip" data-copy="ext/country/pl.m3u" data-search="波兰 pl PL 欧洲" title="波兰 · 133 个频道">波兰<span>133</span></button><button class="chip" data-copy="ext/country/nl.m3u" data-search="荷兰 nl NL 欧洲" title="荷兰 · 106 个频道">荷兰<span>106</span></button><button class="chip" data-copy="ext/country/hu.m3u" data-search="匈牙利 hu HU 欧洲" title="匈牙利 · 104 个频道">匈牙利<span>104</span></button><button class="chip" data-copy="ext/country/uk.m3u" data-search="英国 uk UK 欧洲" title="英国 · 104 个频道">英国<span>104</span></button><button class="chip" data-copy="ext/country/cz.m3u" data-search="捷克 cz CZ 欧洲" title="捷克 · 71 个频道">捷克<span>71</span></button><button class="chip" data-copy="ext/country/gr.m3u" data-search="希腊 gr GR 欧洲" title="希腊 · 57 个频道">希腊<span>57</span></button><button class="chip" data-copy="ext/country/ua.m3u" data-search="乌克兰 ua UA 欧洲" title="乌克兰 · 51 个频道">乌克兰<span>51</span></button><button class="chip" data-copy="ext/country/sk.m3u" data-search="SK sk SK 欧洲" title="SK · 33 个频道">SK<span>33</span></button><button class="chip" data-copy="ext/country/at.m3u" data-search="奥地利 at AT 欧洲" title="奥地利 · 26 个频道">奥地利<span>26</span></button><button class="chip" data-copy="ext/country/pt.m3u" data-search="葡萄牙 pt PT 欧洲" title="葡萄牙 · 21 个频道">葡萄牙<span>21</span></button><button class="chip" data-copy="ext/country/rs.m3u" data-search="RS rs RS 欧洲" title="RS · 21 个频道">RS<span>21</span></button><button class="chip" data-copy="ext/country/ch.m3u" data-search="瑞士 ch CH 欧洲" title="瑞士 · 19 个频道">瑞士<span>19</span></button><button class="chip" data-copy="ext/country/be.m3u" data-search="比利时 be BE 欧洲" title="比利时 · 16 个频道">比利时<span>16</span></button><button class="chip" data-copy="ext/country/by.m3u" data-search="BY by BY 欧洲" title="BY · 16 个频道">BY<span>16</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">北美</span>
+          <span class="cgroup-count">3 个国家 / 1,718 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/us.m3u" data-search="美国 us US 北美" title="美国 · 1557 个频道">美国<span>1557</span></button><button class="chip" data-copy="ext/country/mx.m3u" data-search="墨西哥 mx MX 北美" title="墨西哥 · 97 个频道">墨西哥<span>97</span></button><button class="chip" data-copy="ext/country/ca.m3u" data-search="加拿大 ca CA 北美" title="加拿大 · 64 个频道">加拿大<span>64</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">中美洲加勒比</span>
+          <span class="cgroup-count">4 个国家 / 272 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/do.m3u" data-search="多米尼加 do DO 中美洲加勒比" title="多米尼加 · 181 个频道">多米尼加<span>181</span></button><button class="chip" data-copy="ext/country/hn.m3u" data-search="HN hn HN 中美洲加勒比" title="HN · 33 个频道">HN<span>33</span></button><button class="chip" data-copy="ext/country/cr.m3u" data-search="CR cr CR 中美洲加勒比" title="CR · 32 个频道">CR<span>32</span></button><button class="chip" data-copy="ext/country/gt.m3u" data-search="GT gt GT 中美洲加勒比" title="GT · 26 个频道">GT<span>26</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">南美</span>
+          <span class="cgroup-count">9 个国家 / 740 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/cl.m3u" data-search="智利 cl CL 南美" title="智利 · 139 个频道">智利<span>139</span></button><button class="chip" data-copy="ext/country/br.m3u" data-search="巴西 br BR 南美" title="巴西 · 122 个频道">巴西<span>122</span></button><button class="chip" data-copy="ext/country/ar.m3u" data-search="阿根廷 ar AR 南美" title="阿根廷 · 116 个频道">阿根廷<span>116</span></button><button class="chip" data-copy="ext/country/pe.m3u" data-search="秘鲁 pe PE 南美" title="秘鲁 · 115 个频道">秘鲁<span>115</span></button><button class="chip" data-copy="ext/country/co.m3u" data-search="哥伦比亚 co CO 南美" title="哥伦比亚 · 72 个频道">哥伦比亚<span>72</span></button><button class="chip" data-copy="ext/country/ve.m3u" data-search="委内瑞拉 ve VE 南美" title="委内瑞拉 · 52 个频道">委内瑞拉<span>52</span></button><button class="chip" data-copy="ext/country/bo.m3u" data-search="BO bo BO 南美" title="BO · 48 个频道">BO<span>48</span></button><button class="chip" data-copy="ext/country/ec.m3u" data-search="厄瓜多尔 ec EC 南美" title="厄瓜多尔 · 45 个频道">厄瓜多尔<span>45</span></button><button class="chip" data-copy="ext/country/py.m3u" data-search="PY py PY 南美" title="PY · 31 个频道">PY<span>31</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">大洋洲</span>
+          <span class="cgroup-count">1 个国家 / 29 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/au.m3u" data-search="澳大利亚 au AU 大洋洲" title="澳大利亚 · 29 个频道">澳大利亚<span>29</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">非洲</span>
+          <span class="cgroup-count">1 个国家 / 20 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/ng.m3u" data-search="尼日利亚 ng NG 非洲" title="尼日利亚 · 20 个频道">尼日利亚<span>20</span></button></div>
+      </div>
+      <div class="cgroup" data-group>
+        <div class="cgroup-head">
+          <span class="cgroup-name">其他</span>
+          <span class="cgroup-count">1 个国家 / 20 频道</span>
+        </div>
+        <div class="chips"><button class="chip" data-copy="ext/country/bg.m3u" data-search="保加利亚 bg BG 其他" title="保加利亚 · 20 个频道">保加利亚<span>20</span></button></div>
+      </div>
+  </section>
+
+  <div class="info">
+    <h4>怎么用</h4>
     <ul>
-      <li>点击卡片下载，或在播放器里添加为「网络订阅」</li>
-      <li>本站地址：<code>https://rogersgarryzn-dev.github.io/MY-IPTV/</code></li>
-      <li>例如完整版：<code>.../MY-IPTV/iptv.m3u</code>，境外美国：<code>.../MY-IPTV/ext/country/us.m3u</code></li>
-      <li>国内访问慢可换 jsDelivr：<code>cdn.jsdelivr.net/gh/rogersgarryzn-dev/MY-IPTV@main/dist/</code></li>
+      <li>点击任意卡片的「复制」，粘贴到播放器的「添加订阅 / 网络串流」</li>
+      <li>手机 / 电视推荐 <b>TiviMate</b>、<b>OTT Navigator</b>；电脑推荐 <b>IINA</b>、<b>VLC</b>、<b>PotPlayer</b></li>
+      <li>精选版适合日常使用；扩展版频道多，建议只订阅需要的分类或国家</li>
     </ul>
+    <dl class="kv">
+      <dt>主站</dt><dd><code>https://rogersgarryzn-dev.github.io/MY-IPTV/iptv.m3u</code></dd>
+      <dt>镜像</dt><dd><code>https://cdn.jsdelivr.net/gh/rogersgarryzn-dev/MY-IPTV@main/dist/iptv.m3u</code></dd>
+    </dl>
   </div>
 
-  <div class="note">
-    <b>说明</b>
+  <div class="info">
+    <h4>说明</h4>
     <ul>
-      <li>精选版经过「HTTP 探测 → 子列表 → 首分片」三级验证，只保留实测能播的源</li>
-      <li>扩展版按大区/国家拆分，方便只订阅感兴趣的地区，避免播放器卡顿</li>
-      <li>「未知地区」是无法从源数据判断国家的频道，约 300 条</li>
+      <li>精选版经「HTTP 探测 → 子列表解析 → 首分片拉取」三级验证，淘汰率约 40%</li>
+      <li>扩展版按大区 / 国家拆分，避免一次导入上万个频道导致播放器卡顿</li>
+      <li>「未知地区」是无法从源数据判断所属国家的频道，约 300 条</li>
+      <li>镜像站有缓存延迟，时效要求高时请用主站地址</li>
       <li>直播源随时可能失效，建议定期回来取最新版</li>
     </ul>
   </div>
 
-  <footer>仅供学习研究 · 版权归各频道所有 · 请勿用于商业用途</footer>
+  <footer>
+    仅供学习研究 · 版权归各频道所有 · 请勿用于商业用途<br>
+    数据源：iptv-org · cs3306 · bestK · peterhchina
+  </footer>
 </div>
+
+<div id="toast"></div>
+<script>
+(function(){
+  var SITE = "https://rogersgarryzn-dev.github.io/MY-IPTV/";
+  var toast = document.getElementById('toast');
+  var tmr;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tmr);
+    tmr = setTimeout(function(){ toast.classList.remove('on'); }, 2000);
+  }
+
+  // 复制：优先 Clipboard API，失败回退 execCommand
+  function copy(text, el){
+    function ok(){
+      showToast('已复制：' + text);
+      if(el){
+        var isChip = el.classList.contains('chip');
+        var isCta = el.classList.contains('cta-main') || el.classList.contains('cta-ghost');
+        el.classList.add('done');
+        var old = el.textContent;
+        if(!isChip) el.textContent = isCta ? '已复制，粘贴到播放器' : '已复制';
+        setTimeout(function(){
+          el.classList.remove('done');
+          if(!isChip) el.textContent = old;
+        }, 1800);
+      }
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){ fallback(); });
+    } else { fallback(); }
+
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); }
+      catch(e) { showToast('复制失败，请手动选择'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]');
+    if(!b) return;
+    e.preventDefault();
+    copy(SITE + b.getAttribute('data-copy'), b);
+  });
+
+  // 搜索过滤：所有带 data-search 的元素（卡片 / chip）都参与匹配
+  var q = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  function filter(){
+    var kw = q.value.trim().toLowerCase();
+    var matched = 0;
+
+    document.querySelectorAll('[data-search]').forEach(function(el){
+      var hit = !kw || el.getAttribute('data-search').toLowerCase().indexOf(kw) !== -1;
+      el.style.display = hit ? '' : 'none';
+      if(hit) matched++;
+    });
+
+    // 国家分组：组内还有可见 chip 才保留
+    document.querySelectorAll('[data-group]').forEach(function(g){
+      var vis = g.querySelectorAll('.chip:not([style*="display: none"])').length;
+      g.style.display = vis ? '' : 'none';
+    });
+
+    // 区块：内部还有可见内容才保留
+    document.querySelectorAll('[data-sec]').forEach(function(s){
+      var vis = Array.prototype.some.call(
+        s.querySelectorAll('[data-search]'),
+        function(el){ return el.style.display !== 'none'; });
+      s.style.display = vis ? '' : 'none';
+    });
+
+    empty.style.display = matched ? 'none' : 'block';
+  }
+  q.addEventListener('input', filter);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ q.value = ''; filter(); q.blur(); }
+  });
+})();
+</script>
 </body>
 </html>

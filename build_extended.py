@@ -264,8 +264,20 @@ def main():
         country_files[fn] = (f"{cn}({cc})", write_m3u(p, items, f"境外 · {cn}"))
 
     # ---- 5. 分类索引 ----
-    idx = {"generated": len(all_items), "categories": ext_files,
-           "regions": region_files, "countries": country_files}
+    region_of_file = {fn: CC2REGION.get(cc, "其他")
+                      for cc, items in intl_country.items()
+                      if len(items) >= args.min_country
+                      for fn in [f"country/{cc}.m3u"]}
+    idx = {
+        "generated": len(all_items),
+        "categories": ext_files,
+        "regions": region_files,
+        "countries": country_files,
+        # 国家代码 -> 中文名，供前端展示
+        "country_names": {cc: COUNTRY_CN.get(cc, cc.upper())
+                          for cc in intl_country if cc},
+        "country_region": region_of_file,
+    }
     json.dump(idx, open(os.path.join(EXT, "manifest.json"), "w"),
               ensure_ascii=False, indent=1)
 
