@@ -3,6 +3,7 @@
 #EXTINF:-1 tvg-id="CCTV-1 综合" tvg-logo="https://i.imgur.com/TpA3cUl.png" group-title="央视频道",CCTV-1 综合
 https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
 http://74.91.26.218:82/live/cctv1hd.m3u8
+http://69.30.245.50/live/cctv1.m3u8
 #EXTINF:-1 tvg-id="CCTV-2 财经" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-2.png" group-title="央视频道",CCTV-2 财经
 https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8
 http://74.91.26.218:82/live/cctv2hd.m3u8
@@ -69,7 +70,10 @@ http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="CCTV-高尔夫网球" tvg-logo="https://i.imgur.com/iqJJTmH.png" group-title="央视频道",CCTV-高尔夫网球
 http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="CETV-1 教育" tvg-logo="https://i.imgur.com/6sOHLq8.png" group-title="央视频道",CETV-1 教育
+https://iptv.catvod.com/live.php?id=CETV1&line=1
 http://198.204.228.26/live/cetv1hd.m3u8
+#EXTINF:-1 tvg-id="CETV-2 教育" tvg-logo="https://i.imgur.com/ZD8XPmw.png" group-title="央视频道",CETV-2 教育
+https://iptv.catvod.com/live.php?id=CETV2
 #EXTINF:-1 tvg-id="CETV-3 教育" tvg-logo="https://i.imgur.com/nkXzRJ6.png" group-title="央视频道",CETV-3 教育
 http://38.75.136.137:98/gslb/dsdqpub/cetv3.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="CGTN" tvg-logo="https://tb.zbds.top/logo/CGTN.png" group-title="央视频道",CGTN
