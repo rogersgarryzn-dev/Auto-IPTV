@@ -12,7 +12,7 @@
 | `cctv.m3u` | CCTV 1-17、CCTV-8K、付费频道、CETV、CGTN | ~39 |
 | `satellite.m3u` | 全部省级卫视 | ~35 |
 | `hk_tw_mo.m3u` | TVB、凤凰、台视、港台电视等 | ~14 |
-| `extended.m3u` | 扩展版全量（地方台/境外/音乐/成人） | ~7800 |
+| `extended.m3u` | 扩展版全量（地方台/境外/音乐） | ~8000 |
 
 ### 扩展版分类文件
 
@@ -24,7 +24,6 @@ dist/ext/
 ├── local.m3u       地方台（市县级）
 ├── intl.m3u        境外频道全量
 ├── music.m3u       音乐 / MV
-├── adult.m3u       成人频道
 ├── region/         境外按大区（13 个）
 │   └── 欧洲.m3u  北美.m3u  南美.m3u  南亚.m3u  西亚.m3u ...
 └── country/        境外按国家（57 个，≥15 条才独立）

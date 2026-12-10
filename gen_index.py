@@ -15,7 +15,7 @@ MAIN_FILES = [
     ("cctv.m3u", "央视专项", "CCTV 1-17、CCTV-8K、付费频道、CETV、CGTN", ""),
     ("satellite.m3u", "卫视专项", "全部省级卫视", ""),
     ("hk_tw_mo.m3u", "港澳台专项", "TVB、凤凰、台视、港台电视等", ""),
-    ("extended.m3u", "扩展版全量", "地方台 + 境外 + 音乐 + 成人，约 8 千条合并", "warn"),
+    ("extended.m3u", "扩展版全量", "地方台 + 境外 + 音乐，约 8 千条合并", "warn"),
 ]
 
 
@@ -67,7 +67,6 @@ def main():
         "local.m3u": "市县级地方台",
         "intl.m3u": "各国综合/新闻/电影/体育",
         "music.m3u": "音乐与 MV",
-        "adult.m3u": "成人频道",
     }
     cat_rows = ""
     for fn, (label, cnt) in (manifest.get("categories") or {}).items():

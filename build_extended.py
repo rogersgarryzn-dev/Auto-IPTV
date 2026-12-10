@@ -5,8 +5,7 @@
   - 地方台（市/县级）
   - 境外 / 国际频道（按大区 + 国家拆分）
   - 音乐 / MV 频道
-  - 成人频道
-排除：宗教台、购物台、推广条目
+排除：宗教台、购物台、成人台、推广条目
 
 输出：
   dist/extended.m3u            全量合并版
@@ -32,8 +31,8 @@ RELIG_KW = ["宗教", "佛教", "講經", "讲经", "诵经", "誦經", "基督"
             "jesus", "bible", "quran", "islam", "hindu", "buddh", "sikh", "jain"]
 SHOP_KW = ["购物", "購物", "shop", "teleshop", "电视购物", "推广", "推广台", "支持作者"]
 ADULT_KW = ["成人", "18+", "porn", "adult", "性感", "情色", "禁播", "午夜"]
+# 名字里带 adult 但实际不是成人台的（卡通频道 Adult Swim）
 ADULT_WHITELIST = ["adult swim", "adult animation"]
-
 LOCAL_KW = ["新闻综合", "综合频道", "都市", "生活", "民生", "影视", "公共频道",
             "经济", "法制", "科教", "少儿", "文艺", "文旅", "农村", "农业", "党建",
             "新闻频道", "娱乐", "体育", "交通", "房产", "美食"]
@@ -130,7 +129,7 @@ def categorize(entry):
         return None, None
 
     if has(blob, ADULT_KW) and not has(name, ADULT_WHITELIST):
-        return "adult", "成人频道"
+        return None, None
 
     if any(k in group.lower() for k in MUSIC_GROUP):
         return "music", "音乐频道"
@@ -226,7 +225,7 @@ def main():
 
     # ---- 1. 全量合并版 ----
     order = [("core", "精选频道"), ("local", "地方台"),
-             ("intl", "境外频道"), ("music", "音乐频道"), ("adult", "成人频道")]
+             ("intl", "境外频道"), ("music", "音乐频道")]
     all_items = []
     for cat, _ in order:
         all_items.extend(sorted(buckets.get(cat) or [], key=lambda x: x[0]))
@@ -240,7 +239,7 @@ def main():
         if not items:
             continue
         fn = {"core": "core.m3u", "local": "local.m3u", "intl": "intl.m3u",
-              "music": "music.m3u", "adult": "adult.m3u"}[cat]
+              "music": "music.m3u"}[cat]
         p = os.path.join(EXT, fn)
         ext_files[fn] = (label, write_m3u(p, items, f"扩展版 · {label}"))
 
