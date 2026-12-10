@@ -8,11 +8,37 @@
 
 | 文件 | 内容 | 频道数 |
 |---|---|---|
-| `iptv.m3u` | 央视 + 省级卫视 + 港澳台（深度校验） | ~86 |
-| `cctv.m3u` | CCTV 1-17、CCTV-8K、付费频道、CETV、CGTN | ~38 |
+| `iptv.m3u` | 央视 + 省级卫视 + 港澳台（深度校验） | ~88 |
+| `cctv.m3u` | CCTV 1-17、CCTV-8K、付费频道、CETV、CGTN | ~39 |
 | `satellite.m3u` | 全部省级卫视 | ~35 |
-| `hk_tw_mo.m3u` | TVB、凤凰、台视、港台电视等 | ~13 |
-| `extended.m3u` | 地方台 + 境外 + 音乐 + 成人（轻量校验） | ~7800 |
+| `hk_tw_mo.m3u` | TVB、凤凰、台视、港台电视等 | ~14 |
+| `extended.m3u` | 扩展版全量（地方台/境外/音乐/成人） | ~7800 |
+
+### 扩展版分类文件
+
+扩展版额外拆成独立文件，方便只订阅感兴趣的部分：
+
+```
+dist/ext/
+├── core.m3u        精选频道
+├── local.m3u       地方台（市县级）
+├── intl.m3u        境外频道全量
+├── music.m3u       音乐 / MV
+├── adult.m3u       成人频道
+├── region/         境外按大区（13 个）
+│   └── 欧洲.m3u  北美.m3u  南美.m3u  南亚.m3u  西亚.m3u ...
+└── country/        境外按国家（57 个，≥15 条才独立）
+    └── us.m3u  in.m3u  de.m3u  se.m3u  ru.m3u  es.m3u ...
+```
+
+示例订阅地址：
+
+```
+.../MY-IPTV/iptv.m3u                完整版
+.../MY-IPTV/ext/country/us.m3u      只看美国台
+.../MY-IPTV/ext/region/欧洲.m3u      只看欧洲台
+.../MY-IPTV/ext/local.m3u           只看地方台
+```
 
 ```
 https://用户名.github.io/仓库名/iptv.m3u

@@ -3,13 +3,18 @@
 """
 扩展版构建：在精选版之外，额外收录
   - 地方台（市/县级）
-  - 境外 / 国际频道
+  - 境外 / 国际频道（按大区 + 国家拆分）
   - 音乐 / MV 频道
   - 成人频道
 排除：宗教台、购物台、推广条目
-不做可用性检测（全量保留）
+
+输出：
+  dist/extended.m3u            全量合并版
+  dist/ext/{类别}.m3u          分类文件
+  dist/ext/region/{大区}.m3u   境外按大区
+  dist/ext/country/{国家}.m3u  境外按国家（仅 ≥ 阈值的国家）
 """
-import os, re, json
+import os, re, json, argparse
 from collections import defaultdict
 import importlib.util
 
@@ -18,29 +23,74 @@ b = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b)
 
 OUT = "dist"
+EXT = os.path.join(OUT, "ext")
 EPG = "https://epg.112114.xyz/pp.xml"
 
-# ---- 排除规则（宗教 + 购物，其余全收）----
-RELIG_KW = ["宗教", "佛教", "佛", "講經", "讲经", "诵经", "誦經", "基督", "福音",
+# ---------------- 过滤规则 ----------------
+RELIG_KW = ["宗教", "佛教", "講經", "讲经", "诵经", "誦經", "基督", "福音",
             "清真", "古兰", "古蘭", "圣经", "聖經", "gospel", "religious", "church",
             "jesus", "bible", "quran", "islam", "hindu", "buddh", "sikh", "jain"]
 SHOP_KW = ["购物", "購物", "shop", "teleshop", "电视购物", "推广", "推广台", "支持作者"]
 ADULT_KW = ["成人", "18+", "porn", "adult", "性感", "情色", "禁播", "午夜"]
-# 名字里带 adult 但实际不是成人台的（卡通频道 Adult Swim）
 ADULT_WHITELIST = ["adult swim", "adult animation"]
 
-# ---- 地方台识别 ----
 LOCAL_KW = ["新闻综合", "综合频道", "都市", "生活", "民生", "影视", "公共频道",
             "经济", "法制", "科教", "少儿", "文艺", "文旅", "农村", "农业", "党建",
             "新闻频道", "娱乐", "体育", "交通", "房产", "美食"]
-
 MUSIC_GROUP = ("音乐", "music", "mv")
 
-# 明显是点播片段/垃圾条目
 JUNK_NAME = re.compile(
     r"^\d{4}年春晚$|^\d{4}-\d{2}-\d{2}|^\d+[\.、]|"
     r"^\d{2}:\d{2}:\d{2}$|^\s*$|^(JP|NU|TV)\d+$|^\w{1,2}$")
 QUALITY_STRIP = re.compile(r"[（(【\[].*?[)）】\]]")
+
+# ---------------- 国家 -> 大区 ----------------
+REGION_MAP = {
+    "东亚": {"cn", "hk", "tw", "mo", "jp", "kr", "kp", "mn"},
+    "东南亚": {"sg", "my", "th", "vn", "id", "ph", "bn", "kh", "la", "mm"},
+    "南亚": {"in", "pk", "bd", "lk", "np", "bt", "mv", "af"},
+    "中亚": {"kz", "uz", "kg", "tj", "tm"},
+    "西亚": {"ae", "sa", "qa", "kw", "bh", "om", "ye", "jo", "lb", "sy",
+             "iq", "ir", "il", "ps", "tr", "cy", "ge", "am", "az"},
+    "欧洲": {"uk", "ie", "fr", "de", "it", "es", "pt", "nl", "be", "lu", "ch",
+             "at", "se", "no", "dk", "fi", "is", "pl", "cz", "sk", "hu", "ro",
+             "bg", "gr", "hr", "si", "rs", "ba", "me", "mk", "al", "lt", "lv",
+             "ee", "by", "ua", "md", "ru", "mt", "mc", "ad", "sm", "va", "xk"},
+    "北美": {"us", "ca", "mx"},
+    "中美洲加勒比": {"gt", "bz", "sv", "hn", "ni", "cr", "pa", "cu", "jm", "ht",
+                     "do", "pr", "bs", "bb", "tt", "gd", "lc", "vc", "ag", "dm",
+                     "kn", "aw", "cw", "sx", "bq", "gp", "mq", "vi", "vg", "ky", "bm"},
+    "南美": {"br", "ar", "cl", "co", "pe", "ve", "ec", "bo", "py", "uy", "gy", "sr", "gf"},
+    "大洋洲": {"au", "nz", "pg", "fj", "ws", "nc", "gu", "mp"},
+    "非洲": {"za", "eg", "ng", "ke", "et", "gh", "tz", "ug", "dz", "ma", "tn", "ly",
+             "sd", "sn", "ci", "cm", "ao", "mz", "zm", "zw", "bw", "na", "rw", "so",
+             "ml", "bf", "bj", "tg", "gm", "gn", "sl", "lr", "cg", "cd", "ga", "gq",
+             "td", "ne", "mr", "cv", "mg", "mu", "sc", "mw", "ls", "sz", "dj", "er", "bi"},
+    "其他": {"eh", "va", "aq"},
+}
+CC2REGION = {}
+for r, ccs in REGION_MAP.items():
+    for cc in ccs:
+        CC2REGION[cc] = r
+
+COUNTRY_CN = {
+    "us": "美国", "uk": "英国", "in": "印度", "ru": "俄罗斯", "de": "德国",
+    "it": "意大利", "fr": "法国", "es": "西班牙", "se": "瑞典", "br": "巴西",
+    "tr": "土耳其", "pl": "波兰", "ro": "罗马尼亚", "mx": "墨西哥", "ar": "阿根廷",
+    "cl": "智利", "co": "哥伦比亚", "pe": "秘鲁", "do": "多米尼加", "id": "印尼",
+    "jp": "日本", "kr": "韩国", "th": "泰国", "vn": "越南", "ph": "菲律宾",
+    "my": "马来西亚", "sg": "新加坡", "pk": "巴基斯坦", "bd": "孟加拉",
+    "ir": "伊朗", "iq": "伊拉克", "sa": "沙特", "ae": "阿联酋", "il": "以色列",
+    "eg": "埃及", "za": "南非", "ng": "尼日利亚", "ke": "肯尼亚",
+    "nl": "荷兰", "be": "比利时", "ch": "瑞士", "at": "奥地利", "pt": "葡萄牙",
+    "gr": "希腊", "cz": "捷克", "hu": "匈牙利", "bg": "保加利亚", "ua": "乌克兰",
+    "ca": "加拿大", "au": "澳大利亚", "nz": "新西兰", "ie": "爱尔兰",
+    "no": "挪威", "dk": "丹麦", "fi": "芬兰", "ve": "委内瑞拉", "ec": "厄瓜多尔",
+    "cn": "中国", "hk": "香港", "tw": "台湾", "mo": "澳门",
+}
+
+# 中国大陆的方言/少数民族等
+CITY_HINT = ["新闻综合", "综合频道", "电视台", "广播电视台"]
 
 
 def has(text, kws):
@@ -52,8 +102,20 @@ def is_cn_name(name):
     return bool(re.search(r"[\u4e00-\u9fa5]", name))
 
 
+def cc_of(entry):
+    """从 tvg-id 提取国家代码"""
+    tid = entry.get("tvg_id") or ""
+    m = re.match(r"^[A-Za-z0-9]+\.([a-z]{2})@", tid)
+    if m:
+        return m.group(1)
+    m = re.match(r"^[A-Za-z0-9]+\.([a-z]{2})$", tid)
+    if m:
+        return m.group(1)
+    return None
+
+
 def categorize(entry):
-    """返回 (类别, 分组名) 或 (None, None) 表示丢弃"""
+    """返回 (类别, 分组名) 或 (None, None)"""
     name = entry["name"]
     group = entry["group"] or ""
     blob = f"{name} {group}"
@@ -73,15 +135,12 @@ def categorize(entry):
     if any(k in group.lower() for k in MUSIC_GROUP):
         return "music", "音乐频道"
 
-    # 精选版已有的央视/卫视/港澳台
     t = b.resolve(entry)
     if t:
         return "core", b.GROUP_OF.get(t, "其他")
-    # 央视系但没匹配上标准名（如 CCTV-5+ 体育赛事）
     if re.match(r"^(CCTV|CGTN|CETV)", name, re.I):
         return "core", "央视频道"
 
-    # 地方台：中文名 + 地方台特征词（先去掉括号里的补充说明）
     bare = QUALITY_STRIP.sub("", name)
     if is_cn_name(bare):
         if has(bare, LOCAL_KW) or "地方" in group:
@@ -90,7 +149,29 @@ def categorize(entry):
     return "intl", "境外频道"
 
 
+def write_m3u(path, items, note):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write('#EXTM3U x-tvg-url="' + EPG + '"\n')
+        if note:
+            f.write("# " + note + "\n")
+        for name, u, logo, opts, grp in items:
+            lg = f' tvg-logo="{logo}"' if logo else ""
+            nm = name.replace('"', "'")
+            f.write(f'#EXTINF:-1{lg} group-title="{grp}",{nm}\n')
+            for o in opts:
+                f.write(o + "\n")
+            f.write(u + "\n")
+    return len(items)
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", default="", help="check.py 的 json，提供则只保留可用源")
+    ap.add_argument("--min-country", type=int, default=15,
+                    help="国家独立成文件的最小频道数")
+    args, _ = ap.parse_known_args()
+
     files = {"iptv-org": "raw/iptvorg.m3u", "cs3306": "raw/cs3306.m3u",
              "peterhchina": "raw/peterhchina.m3u", "bestK": "raw/bestK.m3u"}
     entries = []
@@ -98,9 +179,16 @@ def main():
         if os.path.exists(fn):
             entries.extend(b.parse_m3u(fn, src))
 
-    buckets = defaultdict(list)
-    seen_url = set()
+    alive = None
+    if args.check and os.path.exists(args.check):
+        alive = {r["url"] for r in json.load(open(args.check)) if r.get("ok")}
+        print(f"[扩展版] 启用检测过滤，可用 URL {len(alive)} 条")
+
+    buckets = defaultdict(list)      # 类别 -> [item]
+    intl_region = defaultdict(list)  # 大区 -> [item]
+    intl_country = defaultdict(list)  # cc -> [item]
     stat = defaultdict(int)
+    seen = set()
     dup = 0
 
     for e in entries:
@@ -109,72 +197,98 @@ def main():
         if not cat:
             stat[("丢弃", "宗教/购物")] += 1
             continue
+        cc = cc_of(e)
         for u in e["urls"]:
             if b.bad_url(u):
                 stat[("丢弃", "无效URL")] += 1
                 continue
-            if u in seen_url:
+            if u in seen:
                 dup += 1
                 continue
-            seen_url.add(u)
+            if alive is not None and u not in alive:
+                stat[("丢弃", "检测失效")] += 1
+                continue
+            seen.add(u)
             name = e["name"].strip() or "未命名"
             if cat == "core":
                 name = b.resolve(e) or name
-            buckets[cat].append((name, u, e["logo"], e["opts"], grp, e["src"]))
+            item = (name, u, e["logo"], e["opts"], grp)
+            buckets[cat].append(item)
             stat[cat] += 1
+            if cat == "intl":
+                region = CC2REGION.get(cc, "其他") if cc else "未知地区"
+                intl_region[region].append(item)
+                if cc:
+                    intl_country[cc].append(item)
+            break
 
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(EXT, exist_ok=True)
 
-    # 可选：按检测结果过滤（CI 里会用到）
-    import argparse
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", default="", help="check.py 产出的 json，提供则只保留可用源")
-    args, _ = ap.parse_known_args()
-    alive = None
-    if args.check and os.path.exists(args.check):
-        alive = {r["url"] for r in json.load(open(args.check)) if r.get("ok")}
-        print(f"[扩展版] 启用检测过滤，可用 URL {len(alive)} 条")
-
-    # 输出顺序：核心 -> 地方台 -> 境外 -> 音乐 -> 成人
+    # ---- 1. 全量合并版 ----
     order = [("core", "精选频道"), ("local", "地方台"),
              ("intl", "境外频道"), ("music", "音乐频道"), ("adult", "成人频道")]
+    all_items = []
+    for cat, _ in order:
+        all_items.extend(sorted(buckets.get(cat) or [], key=lambda x: x[0]))
+    n = write_m3u(os.path.join(OUT, "extended.m3u"), all_items,
+                  "扩展版全量合并" + ("，已过滤失效源" if alive else ""))
 
-    path = os.path.join(OUT, "extended.m3u")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write('#EXTM3U x-tvg-url="' + EPG + '"\n')
-        note = "扩展版：含地方台 / 境外 / 音乐 / 成人"
-        note += "，已过滤失效源" if alive else "，未做可用性检测"
-        f.write("# " + note + "\n")
-        total = 0
-        for cat, label in order:
-            items = buckets.get(cat) or []
-            if alive is not None:
-                items = [x for x in items if x[1] in alive]
-            if not items:
-                continue
-            items.sort(key=lambda x: x[0])
-            for name, u, logo, opts, grp, src in items:
-                lg = f' tvg-logo="{logo}"' if logo else ""
-                nm = name.replace('"', "'")
-                f.write(f'#EXTINF:-1{lg} group-title="{grp}",{nm}\n')
-                for o in opts:
-                    f.write(o + "\n")
-                f.write(u + "\n")
-                total += 1
+    # ---- 2. 按类别拆分 ----
+    ext_files = {}
+    for cat, label in order:
+        items = sorted(buckets.get(cat) or [], key=lambda x: x[0])
+        if not items:
+            continue
+        fn = {"core": "core.m3u", "local": "local.m3u", "intl": "intl.m3u",
+              "music": "music.m3u", "adult": "adult.m3u"}[cat]
+        p = os.path.join(EXT, fn)
+        ext_files[fn] = (label, write_m3u(p, items, f"扩展版 · {label}"))
 
-    print(f"[扩展版] 输入 {stat['输入']} 条")
-    print(f"[扩展版] 去重 {dup} 条")
+    # ---- 3. 境外按大区 ----
+    region_files = {}
+    for region, items in sorted(intl_region.items(), key=lambda x: -len(x[1])):
+        items = sorted(items, key=lambda x: x[0])
+        safe = re.sub(r"[^\w\u4e00-\u9fa5]", "_", region)
+        fn = f"region/{safe}.m3u"
+        p = os.path.join(EXT, fn)
+        region_files[fn] = (region, write_m3u(p, items, f"境外 · {region}"))
+
+    # ---- 4. 境外按国家（只保留频道数达阈值的）----
+    country_files = {}
+    for cc, items in sorted(intl_country.items(), key=lambda x: -len(x[1])):
+        if len(items) < args.min_country:
+            continue
+        items = sorted(items, key=lambda x: x[0])
+        cn = COUNTRY_CN.get(cc, cc.upper())
+        fn = f"country/{cc}.m3u"
+        p = os.path.join(EXT, fn)
+        country_files[fn] = (f"{cn}({cc})", write_m3u(p, items, f"境外 · {cn}"))
+
+    # ---- 5. 分类索引 ----
+    idx = {"generated": len(all_items), "categories": ext_files,
+           "regions": region_files, "countries": country_files}
+    json.dump(idx, open(os.path.join(EXT, "manifest.json"), "w"),
+              ensure_ascii=False, indent=1)
+
+    # ---- 输出报告 ----
+    print(f"[扩展版] 输入 {stat['输入']} 条，跨源重复 {dup} 条")
     for k, v in stat.items():
         if isinstance(k, tuple):
             print(f"  丢弃 {k[1]:10s} {v}")
-    print()
-    for cat, label in order:
-        items = buckets.get(cat) or []
-        if alive is not None:
-            items = [x for x in items if x[1] in alive]
-        print(f"  {label:8s} {len(items):6d} 条")
-    print(f"\n输出 {path}  共 {total} 条")
-    print(f"文件大小 {os.path.getsize(path)/1024/1024:.2f} MB")
+    print(f"\n[全量] extended.m3u  {n} 条")
+    print(f"\n[按类别] {EXT}/")
+    for fn, (label, cnt) in ext_files.items():
+        print(f"  {fn:14s} {label:8s} {cnt:6d} 条")
+    print(f"\n[境外按大区] {EXT}/region/  共 {len(region_files)} 个文件")
+    for fn, (label, cnt) in region_files.items():
+        print(f"  {fn:26s} {label:10s} {cnt:6d} 条")
+    print(f"\n[境外按国家] {EXT}/country/  共 {len(country_files)} 个文件"
+          f"（阈值 ≥{args.min_country} 条）")
+    for fn, (label, cnt) in list(country_files.items())[:20]:
+        print(f"  {fn:26s} {label:14s} {cnt:5d} 条")
+    if len(country_files) > 20:
+        print(f"  ... 另有 {len(country_files)-20} 个")
+    print(f"\n总计输出 {1 + len(ext_files) + len(region_files) + len(country_files)} 个 m3u 文件")
 
 
 if __name__ == "__main__":

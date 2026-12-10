@@ -1,0 +1,6 @@
+#EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml"
+# 境外 · 其他
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9Pb8806.png" group-title="境外频道",RASD TV (1080i)
+https://cloud.streamingconnect.tv/hls/rasdtv2/rasdtv.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9cUUx8H.png" group-title="境外频道",Vatican Media (720p)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/vatican_media_europa/live.livx/playlist.m3u8

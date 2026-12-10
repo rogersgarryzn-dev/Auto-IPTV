@@ -61,7 +61,7 @@ jobs:
         run: python3 finalize.py
 
       - name: 扩展版构建
-        run: python3 build_extended.py --check ""
+        run: python3 build_extended.py
 
       - name: 扩展版 HTTP 探测
         if: ${{ inputs.skip_extended != true }}
