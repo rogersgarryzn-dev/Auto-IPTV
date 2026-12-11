@@ -242,6 +242,7 @@ def main():
                   "扩展版全量合并" + ("，已过滤失效源" if alive else ""))
 
     # ---- 2. 按类别拆分 ----
+    written = set()          # 本次真正写出的文件，用于清理历史残留
     ext_files = {}
     for cat, label in order:
         items = sorted(buckets.get(cat) or [], key=lambda x: x[0])
@@ -251,6 +252,7 @@ def main():
               "music": "music.m3u"}[cat]
         p = os.path.join(EXT, fn)
         ext_files[fn] = (label, write_m3u(p, items, f"扩展版 · {label}"))
+        written.add(os.path.abspath(p))
 
     # ---- 3. 境外按大区 ----
     region_files = {}
@@ -260,11 +262,13 @@ def main():
         fn = f"region/{slug}.m3u"
         region_files[fn] = (region, write_m3u(os.path.join(EXT, fn), items,
                                              f"境外 · {region}"))
+        written.add(os.path.abspath(os.path.join(EXT, fn)))
         # 兼容旧的中文文件名订阅（内容相同，避免老用户断链）
         legacy = re.sub(r"[^\w\u4e00-\u9fa5]", "_", region)
         if legacy != slug:
-            write_m3u(os.path.join(EXT, f"region/{legacy}.m3u"), items,
-                      f"境外 · {region}")
+            p = os.path.join(EXT, f"region/{legacy}.m3u")
+            write_m3u(p, items, f"境外 · {region}")
+            written.add(os.path.abspath(p))
 
     # ---- 4. 境外按国家（只保留频道数达阈值的）----
     country_files = {}
@@ -276,6 +280,25 @@ def main():
         fn = f"country/{cc}.m3u"
         p = os.path.join(EXT, fn)
         country_files[fn] = (f"{cn}({cc})", write_m3u(p, items, f"境外 · {cn}"))
+        written.add(os.path.abspath(p))
+
+    # ---- 4.5 清理历史残留分片 ----
+    # 阈值调整或源站变化会让某些国家/大区掉出本轮输出；旧文件不删会一直
+    # 挂在 Pages 上（内容陈旧、混入已判死的源），所以在写完后统一清掉。
+    stale = []
+    for sub in ("country", "region"):
+        d = os.path.join(EXT, sub)
+        if not os.path.isdir(d):
+            continue
+        for f in sorted(os.listdir(d)):
+            if not f.endswith(".m3u"):
+                continue
+            p = os.path.abspath(os.path.join(d, f))
+            if p not in written:
+                stale.append(os.path.relpath(p, EXT))
+                os.remove(p)
+        if not os.listdir(d):
+            os.rmdir(d)
 
     # ---- 5. 分类索引 ----
     region_of_file = {fn: CC2REGION.get(cc, "其他")
@@ -313,6 +336,10 @@ def main():
         print(f"  {fn:26s} {label:14s} {cnt:5d} 条")
     if len(country_files) > 20:
         print(f"  ... 另有 {len(country_files)-20} 个")
+    if stale:
+        print(f"\n[清理] 移除 {len(stale)} 个历史残留分片（本轮不再产出）：")
+        for s in stale:
+            print(f"  - {s}")
     print(f"\n总计输出 {1 + len(ext_files) + len(region_files) + len(country_files)} 个 m3u 文件")
 
 

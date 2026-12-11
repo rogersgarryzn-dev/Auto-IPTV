@@ -66,7 +66,12 @@ jobs:
       - name: 扩展版 HTTP 探测
         if: ${{ inputs.skip_extended != true }}
         run: |
-          python3 check.py dist/extended.m3u --out ext_check.json -w 80 -t 5
+          # 探测脚本崩溃时不中断流程，但清掉半截结果让下一步走告警分支
+          if ! python3 check.py dist/extended.m3u --out ext_check.json -w 80 -t 5; then
+            echo "::error::扩展版探测脚本执行失败，未生成完整 ext_check.json"
+            rm -f ext_check.json
+            exit 1
+          fi
         continue-on-error: true
 
       - name: 扩展版过滤失效源
@@ -74,8 +79,19 @@ jobs:
         run: |
           if [ -f ext_check.json ]; then
             python3 build_extended.py --check ext_check.json
+            echo "::notice::扩展版已按探测结果过滤"
           else
-            echo "扩展版检测未产出结果，跳过过滤"
+            # 未校验的扩展版会带着全部死链一起发布（体积翻倍、大量失效源），
+            # 这里显式告警，并在 job summary 里留痕
+            msg="扩展版检测未产出 ext_check.json，本次发布的是未过滤的全量扩展版"
+            echo "::warning::$msg"
+            {
+              echo "### ⚠️ 扩展版未过滤"
+              echo ""
+              echo "$msg"
+              echo ""
+              echo "extended.m3u 频道数: $(grep -c '^#EXTINF' dist/extended.m3u || true)"
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
         continue-on-error: true
 

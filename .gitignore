@@ -14,5 +14,9 @@ ext_check.m3u
 # 系统文件
 .DS_Store
 
+# 编辑器 / 工具缓存
+.codegraph/
+.cursor/
+
 # 可选功能（需要时手动启用）
 optional/

@@ -24,11 +24,15 @@ dist/ext/
 ├── local.m3u       地方台（市县级）
 ├── intl.m3u        境外频道全量
 ├── music.m3u       音乐 / MV
-├── region/         境外按大区（13 个）
-│   └── 欧洲.m3u  北美.m3u  南美.m3u  南亚.m3u  西亚.m3u ...
+├── region/         境外按大区（13 个大区）
+│   └── europe.m3u  north-america.m3u  south-asia.m3u ...
+│       每个大区另有一份中文名文件（欧洲.m3u 等），内容相同，兼容旧订阅
 └── country/        境外按国家（57 个，≥15 条才独立）
     └── us.m3u  in.m3u  de.m3u  se.m3u  ru.m3u  es.m3u ...
 ```
+
+`manifest.json` 是机器可读的索引，只列出本轮实际产出的文件；
+阈值变化导致掉出清单的旧分片会被 `build_extended.py` 自动清理，不会遗留死链。
 
 示例订阅地址：
 
@@ -84,8 +88,11 @@ dist/*.m3u + index.html
 ## 本地运行
 
 ```bash
-# 完整流程（含扩展版检测，约 4-5 分钟）
+# 完整流程（含扩展版检测，约 5-8 分钟）
 ./update.sh
+
+# 跳过扩展版检测（更快，但扩展版会保留未过滤结果）
+SKIP_EXTENDED=1 ./update.sh
 
 # 只跑精选版（约 35 秒）
 python3 build_iptv.py
@@ -93,6 +100,9 @@ python3 check.py output/all_sources.m3u --out check_all.json
 python3 deepcheck.py
 python3 finalize.py
 ```
+
+`update.sh` 与 CI 的步骤一一对应：下载 → 合并 → 精选探测 → 深检 → 精选生成 →
+扩展版构建 → 扩展版探测过滤 → 汇总 dist → 生成首页。本地跑完 `dist/` 即可直接提交。
 
 ## 目录说明
 
@@ -102,9 +112,9 @@ python3 finalize.py
 | `check.py` | 一级 HTTP 探测 |
 | `deepcheck.py` | 二级深度校验（子列表 + 首分片） |
 | `finalize.py` | 生成精选版 m3u |
-| `build_extended.py` | 生成扩展版 m3u |
+| `build_extended.py` | 生成扩展版 m3u；同时清理不再产出的历史分片 |
 | `gen_index.py` | 生成 Pages 首页 |
-| `update.sh` | 一键串联全流程 |
+| `update.sh` | 一键串联全流程（与 CI 步骤一致） |
 | `dist/` | 输出目录，同时是 Pages 发布目录 |
 
 ## 说明
