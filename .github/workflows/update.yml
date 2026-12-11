@@ -99,6 +99,30 @@ jobs:
             git push
           fi
 
+      - name: 刷新 jsDelivr 缓存
+        continue-on-error: true
+        run: |
+          # jsDelivr 对 @main 默认缓存：边缘节点 12h、浏览器 7d。
+          # 推送后主动 purge，让镜像尽快拿到新内容。
+          # 先整仓 purge 一次，再对关键文件兜底（接口有频率限制，
+          # 不逐个 purge 109 个分片文件；失败也不影响主站发布）。
+          P="https://purge.jsdelivr.net/gh/rogersgarryzn-dev/MY-IPTV@main"
+          ok=0; fail=0
+          try() {
+            if curl -sSf --max-time 20 -o /dev/null "$1" 2>/dev/null; then
+              ok=$((ok+1))
+            else
+              fail=$((fail+1))
+            fi
+          }
+          try "$P/"
+          for f in dist/iptv.m3u dist/cctv.m3u dist/satellite.m3u dist/hk_tw_mo.m3u \
+                   dist/extended.m3u dist/index.html dist/ext/manifest.json \
+                   dist/ext/core.m3u dist/ext/local.m3u dist/ext/intl.m3u dist/ext/music.m3u; do
+            try "$P/$f"
+          done
+          echo "purge 完成：成功 ${ok} 个，失败 ${fail} 个"
+
       - name: 上传 Pages 工件
         uses: actions/upload-pages-artifact@v3
         with:

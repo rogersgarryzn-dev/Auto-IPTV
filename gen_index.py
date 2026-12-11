@@ -461,7 +461,7 @@ footer{{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
       <li>精选版适合日常使用；扩展版频道多，建议只订阅需要的分类或国家</li>
     </ul>
     <dl class="kv">
-      <dt>主站</dt><dd><code>https://{SITE}/iptv.m3u</code></dd>
+      <dt>推荐</dt><dd><code>https://{SITE}/iptv.m3u</code></dd>
       <dt>镜像</dt><dd><code>https://{JSD}/iptv.m3u</code></dd>
     </dl>
   </div>
@@ -472,7 +472,7 @@ footer{{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
       <li>精选版经「HTTP 探测 → 子列表解析 → 首分片拉取」三级验证，淘汰率约 40%</li>
       <li>扩展版按大区 / 国家拆分，避免一次导入上万个频道导致播放器卡顿</li>
       <li>「未知地区」是无法从源数据判断所属国家的频道，约 300 条</li>
-      <li>镜像站有缓存延迟，时效要求高时请用主站地址</li>
+      <li>镜像站有缓存延迟（边缘节点约 12 小时，浏览器最长 7 天），时效要求高时请用推荐地址</li>
       <li>直播源随时可能失效，建议定期回来取最新版</li>
     </ul>
   </div>

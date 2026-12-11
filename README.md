@@ -49,6 +49,17 @@ https://用户名.github.io/仓库名/iptv.m3u
 https://cdn.jsdelivr.net/gh/用户名/仓库名@main/dist/iptv.m3u
 ```
 
+镜像有缓存，时效性弱于主站：
+
+| 地址 | 缓存 | 说明 |
+|---|---|---|
+| Pages 主站 | 10 分钟 | 推荐，更新最及时 |
+| jsDelivr 边缘节点 | 12 小时 | 缓存过期后自动回源 |
+| jsDelivr 到浏览器 | 7 天 | 同一播放器可能长期拿到旧内容 |
+
+工作流在每次推送后会主动调用 `purge.jsdelivr.net` 刷新镜像缓存（整仓 + 关键文件），
+可显著缩短延迟，但受接口频率限制不保证 100% 命中；对时效敏感请直接用主站地址。
+
 ## 数据源
 
 - [iptv-org/iptv](https://github.com/iptv-org/iptv)
