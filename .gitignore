@@ -9,6 +9,7 @@ check_all.json
 check_all.m3u
 final_checked.json
 ext_check.json
+ext_check.m3u
 
 # 系统文件
 .DS_Store
