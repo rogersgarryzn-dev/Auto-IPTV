@@ -38,6 +38,435 @@ REGION_ICON = {
     "大洋洲": "OC", "非洲": "AF", "未知地区": "N/A", "其他": "ETC",
 }
 
+# 订阅自检面板的样式。单独放在普通字符串里（不用 f-string），
+# 免得正文里的 f-string 需要把每个 CSS 大括号都写成 {{ }}。
+TESTER_CSS = r"""
+/* ---------- 订阅自检 ---------- */
+.tester{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.t-row{display:flex;gap:8px;flex-wrap:wrap}
+.t-row select{font-family:inherit;font-size:12.5px;color:var(--tx);background:var(--card2);
+  border:1px solid var(--line2);border-radius:8px;padding:8px 10px;outline:none;
+  cursor:pointer;flex:1;min-width:150px;transition:.14s}
+.t-row select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(74,158,255,.12)}
+.t-row #tnum{flex:0 0 auto;min-width:0}
+.t-go{font-family:inherit;font-size:12.5px;font-weight:650;color:#08120b;
+  background:var(--green);border:0;border-radius:8px;padding:9px 20px;
+  cursor:pointer;transition:.15s;white-space:nowrap}
+.t-go:hover{filter:brightness(1.1)}
+.t-go:disabled{opacity:.45;cursor:default;filter:none}
+.t-bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;
+  margin:13px 0 0;display:none}
+.t-bar.on{display:block}
+.t-bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s linear}
+.t-note{font-size:11.5px;color:var(--tx3);margin-top:11px;line-height:1.75}
+.t-note b{color:var(--tx2);font-weight:600}
+.t-sum{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;font-size:11.5px;
+  color:var(--tx2);align-items:center}
+.t-sum .kv{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);
+  border:1px solid var(--line2);border-radius:7px;padding:4px 9px;
+  font-variant-numeric:tabular-nums}
+.t-sum .kv b{font-weight:700;color:var(--tx)}
+.t-sum .kv.g b{color:var(--green)}
+.t-sum .kv.r b{color:#f85149}
+.t-sum .kv.a b{color:var(--amber)}
+.t-note.err{color:#f85149}
+.t-list{list-style:none;margin-top:11px;display:none;flex-direction:column;gap:5px;
+  max-height:330px;overflow:auto;padding-right:2px}
+.t-list.on{display:flex}
+.t-list li{display:flex;align-items:center;gap:9px;font-size:12px;padding:7px 10px;
+  background:var(--bg2);border:1px solid var(--line);border-radius:8px;min-width:0}
+.st{font-size:10px;font-weight:650;padding:2.5px 7px;border-radius:5px;flex-shrink:0;
+  min-width:56px;text-align:center;background:var(--card2);color:var(--tx3);
+  border:1px solid var(--line2)}
+.st-ok{background:rgba(63,185,80,.14);color:var(--green);border-color:rgba(63,185,80,.3)}
+.st-err{background:rgba(248,81,73,.13);color:#f85149;border-color:rgba(248,81,73,.3)}
+.st-block{background:rgba(224,165,54,.13);color:var(--amber);border-color:rgba(224,165,54,.3)}
+.st-run{background:rgba(74,158,255,.13);color:var(--blue);border-color:rgba(74,158,255,.3)}
+.t-name{flex:0 0 auto;max-width:34%;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;font-weight:550}
+.t-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:11px;color:var(--tx3);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.t-play{font-family:inherit;font-size:11px;color:var(--tx2);background:var(--card2);
+  border:1px solid var(--line2);border-radius:6px;padding:4px 10px;cursor:pointer;
+  flex-shrink:0;transition:.14s}
+.t-play:hover:not(:disabled){color:var(--tx);border-color:var(--blue);
+  background:rgba(74,158,255,.1)}
+.t-play:disabled{opacity:.35;cursor:default}
+
+/* ---------- 试播播放器 ---------- */
+.p-ov{position:fixed;inset:0;z-index:200;background:rgba(5,8,12,.82);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+  padding:18px}
+.p-box{width:min(880px,100%);background:var(--card);border:1px solid var(--line2);
+  border-radius:13px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.p-head{display:flex;align-items:center;gap:10px;padding:11px 14px;
+  border-bottom:1px solid var(--line);font-size:13px}
+.p-head b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.p-close{font-family:inherit;font-size:19px;line-height:1;color:var(--tx3);
+  background:none;border:0;cursor:pointer;padding:0 4px}
+.p-close:hover{color:var(--tx)}
+.p-video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.p-tip{font-size:11.5px;color:var(--tx3);padding:9px 14px;line-height:1.6;
+  border-top:1px solid var(--line)}
+.p-tip:empty{display:none}
+"""
+
+# 自检逻辑。同样是普通字符串；运行时在同一 IIFE 内，可直接用 SITE / showToast。
+TESTER_JS = r"""
+  // ---------------- 订阅自检 ----------------
+  var tfile = document.getElementById('tfile');
+  var tnum = document.getElementById('tnum');
+  var tgo = document.getElementById('tgo');
+  var tbar = document.getElementById('tbar');
+  var tprog = document.getElementById('tprog');
+  var tsum = document.getElementById('tsum');
+  var tlist = document.getElementById('tlist');
+  var tnote = document.getElementById('tnote');
+  var tbusy = false;
+  var lastSample = [];
+
+  // HTTPS 页面无法请求 HTTP 资源（混合内容），这类源在浏览器里注定放不了
+  var PAGE_SECURE = location.protocol === 'https:';
+
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function shortUrl(u, n){
+    u = String(u || '');
+    n = n || 56;
+    return u.length > n ? u.slice(0, n) + '\u2026' : u;
+  }
+
+  // 解析 m3u：一个 EXTINF 后可能跟多条线路 URL
+  function parseM3U(text){
+    var items = [], cur = null;
+    text.split('\n').forEach(function(raw){
+      var l = raw.replace(/\r$/, '').trim();
+      if(!l) return;
+      if(l.indexOf('#EXTINF') === 0){
+        var i = l.lastIndexOf(',');
+        cur = {name: i >= 0 ? l.slice(i + 1).trim() : '', urls: []};
+        items.push(cur);
+      } else if(l.charAt(0) !== '#' && cur && /^(https?|rtmp|rtsp|udp|rtp):\/\//i.test(l)){
+        cur.urls.push(l);
+      }
+    });
+    return items;
+  }
+
+  // 连通性探测：cross-origin 流服务器普遍不发 CORS 头，普通 fetch 会误判，
+  // 所以用 no-cors —— 只要不抛错就说明 DNS/连接/响应是通的（拿到不透明响应）。
+  function probe(url, ms){
+    return new Promise(function(res){
+      var ctl = new AbortController();
+      var done = false;
+      var t = setTimeout(function(){
+        if(done) return;
+        done = true;
+        ctl.abort();
+        res({ok: false, why: '超时'});
+      }, ms);
+      fetch(url, {mode: 'no-cors', cache: 'no-store', redirect: 'follow', signal: ctl.signal})
+        .then(function(){
+          if(done) return;
+          done = true;
+          clearTimeout(t);
+          res({ok: true});
+        })
+        .catch(function(e){
+          if(done) return;
+          done = true;
+          clearTimeout(t);
+          res({ok: false, why: (e && e.name === 'AbortError') ? '超时' : '连接失败'});
+        });
+    });
+  }
+
+  // 受限并发
+  function pool(list, fn, conc){
+    var idx = 0;
+    function worker(){
+      if(idx >= list.length) return Promise.resolve();
+      var k = idx++;
+      return Promise.resolve(fn(list[k], k)).then(worker);
+    }
+    var ws = [];
+    for(var i = 0; i < Math.min(conc || 6, list.length); i++) ws.push(worker());
+    return Promise.all(ws);
+  }
+
+  // hls.js 按需加载（只在点「试播」时才拉）
+  var hlsLoading = false, hlsCbs = [];
+  function loadHls(cb){
+    if(window.Hls){ cb(); return; }
+    hlsCbs.push(cb);
+    if(hlsLoading) return;
+    hlsLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+    s.async = true;
+    s.onload = s.onerror = function(){
+      var fns = hlsCbs.slice();
+      hlsCbs.length = 0;
+      hlsLoading = false;
+      fns.forEach(function(f){ try { f(); } catch(e){} });
+    };
+    document.head.appendChild(s);
+  }
+
+  function openPlayer(it){
+    if(!it || !it.u) return;
+    var ov = document.createElement('div');
+    ov.className = 'p-ov';
+    ov.innerHTML = '<div class="p-box">' +
+      '<div class="p-head"><b></b><button class="p-close" title="关闭">\u00d7</button></div>' +
+      '<video class="p-video" controls playsinline autoplay muted></video>' +
+      '<div class="p-tip"></div></div>';
+    ov.querySelector('.p-head b').textContent = it.name || it.u;
+    document.body.appendChild(ov);
+
+    var v = ov.querySelector('video');
+    var tip = ov.querySelector('.p-tip');
+    var hls = null;
+    var closed = false;
+
+    function bye(){
+      if(closed) return;
+      closed = true;
+      if(hls){ try { hls.destroy(); } catch(e){} }
+      try { v.pause(); v.removeAttribute('src'); v.load(); } catch(e){}
+      ov.remove();
+    }
+    ov.querySelector('.p-close').onclick = bye;
+    ov.onclick = function(e){ if(e.target === ov) bye(); };
+    document.addEventListener('keydown', function esc1(e){
+      if(e.key === 'Escape'){ document.removeEventListener('keydown', esc1); bye(); }
+    });
+
+    tip.textContent = '正在尝试播放…（首次会从 CDN 加载 hls.js）';
+    loadHls(function(){
+      if(closed) return;
+      if(window.Hls && window.Hls.isSupported()){
+        hls = new window.Hls({enableWorker: true, lowLatencyMode: true,
+                              manifestLoadingTimeOut: 12000});
+        hls.loadSource(it.u);
+        hls.attachMedia(v);
+        hls.on(window.Hls.Events.MANIFEST_PARSED, function(){
+          if(closed) return;
+          tip.textContent = '';
+          v.play().catch(function(){});
+        });
+        hls.on(window.Hls.Events.ERROR, function(ev, data){
+          if(!data || !data.fatal || closed) return;
+          tip.textContent = '播放失败：' + (data.details || '未知错误') +
+            '（该源可能要求特定 UA / Referer，或已失效）';
+        });
+      } else {
+        v.src = it.u;
+        v.addEventListener('loadedmetadata', function(){ if(!closed) tip.textContent = ''; });
+        v.addEventListener('error', function(){
+          if(!closed) tip.textContent = '播放失败：浏览器无法直接播放该流（可能需要 hls.js，或该源已失效）';
+        });
+      }
+    });
+  }
+
+  var R = {ready: 0};
+
+  function renderSum(){
+    var parts = [];
+    function kv(cls, label, val){
+      return '<span class="kv ' + cls + '">' + label + ' <b>' + val + '</b></span>';
+    }
+    if(R.parsed !== undefined) parts.push(kv('g', '频道', R.parsed));
+    if(R.probed !== undefined) parts.push(kv('g', '可达', R.ok));
+    if(R.probed !== undefined) parts.push(kv('r', '不可达', R.fail));
+    if(R.blocked) parts.push(kv('a', 'HTTP 限制', R.blocked));
+    tsum.innerHTML = parts.join('');
+  }
+
+  function setSt(li, cls, txt){
+    var el = li.querySelector('[data-st]');
+    if(!el) return;
+    el.className = 'st ' + cls;
+    el.textContent = txt;
+  }
+
+  function reset(){
+    tsum.innerHTML = '';
+    tlist.innerHTML = '';
+    tlist.classList.remove('on');
+    tbar.classList.remove('on');
+    tprog.style.width = '0%';
+    tnote.classList.remove('err');
+    lastSample = [];
+    R = {};
+  }
+
+  function done(){
+    tbusy = false;
+    tgo.disabled = false;
+    tgo.textContent = '开始检测';
+  }
+
+  tgo.addEventListener('click', function(){
+    if(tbusy) return;
+    tbusy = true;
+    tgo.disabled = true;
+    tgo.textContent = '检测中…';
+    reset();
+
+    var path = tfile.value;
+    var limit = parseInt(tnum.value, 10) || 0;
+    var onSite = /^https?:/.test(location.href);
+    var rel = onSite ? SITE + path : path;
+
+    tnote.textContent = '正在读取 ' + rel + ' …';
+
+    fetch(rel, {cache: 'no-store'})
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function(text){
+        var chans = parseM3U(text);
+        var isM3U = /^#EXTM3U/i.test(text.replace(/^\s+/, '').slice(0, 16));
+        if(!isM3U || !chans.length){
+          tnote.classList.add('err');
+          tnote.textContent = '订阅格式异常：文件不是有效的 m3u（' +
+            (text.length ? (text.length / 1024).toFixed(1) + ' KB，' + chans.length + ' 个频道' : '空文件') + '）';
+          done();
+          return;
+        }
+
+        tbar.classList.add('on');
+        tlist.classList.add('on');
+
+        var all = [];
+        chans.forEach(function(c){
+          var u = c.urls[0];
+          if(!u) return;
+          all.push({name: c.name, u: u, lines: c.urls.length,
+                    blocked: PAGE_SECURE && /^http:\/\//i.test(u)});
+        });
+
+        var totalUrl = 0;
+        chans.forEach(function(c){ totalUrl += c.urls.length; });
+
+        var sample = all.slice();
+        if(limit > 0 && sample.length > limit){
+          for(var i = sample.length - 1; i > 0; i--){
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = sample[i]; sample[i] = sample[j]; sample[j] = tmp;
+          }
+          sample = sample.slice(0, limit);
+        }
+        // 全量探测保护：上千条会跑很久，自动降级为抽样
+        var MAX_ALL = 200;
+        var limited = false;
+        if(limit === 0 && sample.length > MAX_ALL){
+          limited = true;
+          for(var i2 = sample.length - 1; i2 > 0; i2--){
+            var j2 = Math.floor(Math.random() * (i2 + 1));
+            var t2 = sample[i2]; sample[i2] = sample[j2]; sample[j2] = t2;
+          }
+          sample = sample.slice(0, MAX_ALL);
+        }
+        lastSample = sample;
+
+        R = {parsed: chans.length, probed: 0, ok: 0, fail: 0, blocked: 0};
+        renderSum();
+
+        // 渲染抽样行
+        var rows = [];
+        sample.forEach(function(it, k){
+          var li = document.createElement('li');
+          li.innerHTML = '<span class="st st-run" data-st>等待</span>' +
+            '<span class="t-name"></span>' +
+            '<span class="t-url"></span>' +
+            '<button class="t-play" data-play="' + k + '" disabled>试播</button>';
+          li.querySelector('.t-name').textContent = it.name || '(未命名)';
+          var ue = li.querySelector('.t-url');
+          ue.textContent = shortUrl(it.u);
+          ue.title = it.u;
+          tlist.appendChild(li);
+          rows.push(li);
+        });
+
+        var todo = [];
+        sample.forEach(function(it, k){
+          if(it.blocked){
+            setSt(rows[k], 'st-block', 'HTTP 限制');
+            R.blocked++;
+            return;
+          }
+          if(!/^https?:\/\//i.test(it.u) && !/^(rtmp|rtsp|udp|rtp):\/\//i.test(it.u)){
+            setSt(rows[k], 'st-err', '不支持');
+            R.fail++;
+            return;
+          }
+          todo.push({it: it, k: k});
+        });
+        R.probed = todo.length;
+        renderSum();
+
+        tnote.textContent = '订阅解析正常：' + chans.length + ' 个频道 / ' +
+          totalUrl + ' 条线路，抽样 ' + sample.length + ' 条开始探测…' +
+          (limited ? '（全量探测会很久，已自动限制为 ' + MAX_ALL + ' 条）' : '');
+
+        var finished = 0;
+        return pool(todo, function(x){
+          return probe(x.it.u, 6000).then(function(r){
+            finished++;
+            if(r.ok){
+              x.it.ok = true;
+              setSt(rows[x.k], 'st-ok', '可达');
+              R.ok++;
+              var b = rows[x.k].querySelector('[data-play]');
+              if(b) b.disabled = false;
+            } else {
+              x.it.ok = false;
+              setSt(rows[x.k], 'st-err', r.why || '失败');
+              R.fail++;
+            }
+            renderSum();
+            tprog.style.width = (todo.length ? finished / todo.length * 100 : 100) + '%';
+          });
+        }, 6).then(function(){
+          tprog.style.width = '100%';
+          var rate = R.probed ? Math.round(R.ok / R.probed * 100) : 0;
+          tnote.textContent = '检测完成：抽样 ' + sample.length + ' 条，可达 ' + R.ok +
+            ' / ' + R.probed + '（' + rate + '%）' +
+            (R.blocked ? '，另有 ' + R.blocked + ' 条为 HTTP 源，HTTPS 页面无法请求' : '') +
+            '。可达只代表连得上，点「试播」可确认真能出画面。';
+          done();
+        });
+      })
+      .catch(function(e){
+        tnote.classList.add('err');
+        var msg = e && e.message ? e.message : '网络错误';
+        var extra = '';
+        if(/^HTTP 4/.test(msg)) extra = '。该订阅文件不存在或尚未生成';
+        else if(/^HTTP 5/.test(msg)) extra = '。站点暂时不可用，请稍后重试';
+        else if(location.protocol === 'file:') extra = '。本地预览请用 http 服务打开（file:// 会被浏览器拦截）';
+        else extra = '。请检查网络或稍后重试';
+        tnote.textContent = '订阅读取失败：' + msg + extra;
+        done();
+      });
+  });
+
+  // 试播
+  tlist.addEventListener('click', function(e){
+    var b = e.target.closest('[data-play]');
+    if(!b || b.disabled) return;
+    openPlayer(lastSample[parseInt(b.getAttribute('data-play'), 10)]);
+  });
+"""
+
 
 def stat(path):
     if not os.path.exists(path):
@@ -156,6 +585,22 @@ def main():
       </div>""")
 
     total_files = 1 + len(manifest.get("categories") or {}) + len(regions) + len(countries)
+
+    # 自检面板的可选订阅文件：精选版在前，扩展版按频道数排序
+    file_options = []
+    for path, title, *_rest in MAIN_FILES:
+        ch, _ = stat(os.path.join(DIST, path))
+        if ch:
+            file_options.append(
+                f'<option value="{path}"{" selected" if path == "iptv.m3u" else ""}>'
+                f'{title} · {ch:,} 频道</option>')
+    _ext_all = [(stat(os.path.join(EXT, fn))[0], fn, label)
+                for fn, (label, _c) in (manifest.get("categories") or {}).items()]
+    for ch, fn, label in sorted(_ext_all, key=lambda x: -x[0]):
+        if ch:
+            file_options.append(
+                f'<option value="ext/{fn}">{label} · {ch:,} 频道</option>')
+    file_options = "".join(file_options)
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -387,7 +832,7 @@ footer{{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
   .metric:nth-child(5){{grid-column:span 2}}
   .cta-main,.cta-ghost{{flex:1 1 100%}}
 }}
-</style>
+{TESTER_CSS}</style>
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -426,6 +871,28 @@ footer{{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
       <input id="q" type="search" placeholder="搜索频道类型或国家，例如「央视」「美国」「香港」" autocomplete="off">
     </div>
   </div>
+
+  <section>
+    <div class="sec-head"><h2>订阅自检</h2>
+      <span class="hint">验证订阅能否播放</span><span class="line"></span></div>
+    <div class="tester">
+      <div class="t-row">
+        <select id="tfile">{file_options}</select>
+        <select id="tnum">
+          <option value="8" selected>抽样 8 条</option>
+          <option value="16">抽样 16 条</option>
+          <option value="30">抽样 30 条</option>
+          <option value="0">全部频道</option>
+        </select>
+        <button class="t-go" id="tgo">开始检测</button>
+      </div>
+      <div class="t-bar" id="tbar"><i id="tprog"></i></div>
+      <div class="t-sum" id="tsum"></div>
+      <p class="t-note" id="tnote">先校验订阅文件能否下载、解析，再抽样探测频道连通性；
+        可达的频道可点「试播」直接在浏览器里出画面。</p>
+      <ul class="t-list" id="tlist"></ul>
+    </div>
+  </section>
 
   <p id="empty">没有匹配的结果</p>
 
@@ -569,6 +1036,8 @@ footer{{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
   q.addEventListener('keydown', function(e){{
     if(e.key === 'Escape'){{ q.value = ''; filter(); q.blur(); }}
   }});
+
+{TESTER_JS}
 }})();
 </script>
 </body>
