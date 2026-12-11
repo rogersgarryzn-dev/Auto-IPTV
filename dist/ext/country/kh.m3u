@@ -22,6 +22,8 @@ https://iptv.ebc.edu.kh/iptv/channel/2.m3u8
 http://streaming-android.freshnewsasia.tv:1935/live/ngrp:myStream_all/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/SoBhuIb.png" group-title="境外频道",NTV (Cambodia)
 http://43.252.18.195:5080/LiveApp/streams/ntvhd.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/wLzVdeT.png" group-title="境外频道",One TV E-School Cambodia (1080p)
+http://49.156.33.114:5080/live/streams/elearning.playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/oZPorvg.png" group-title="境外频道",SEA TV (1080p)
 https://seatv.netlinkbroadcaster.com/hls/test.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/iMZLyoX.png" group-title="境外频道",TV5 Cambodia

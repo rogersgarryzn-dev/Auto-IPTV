@@ -74,6 +74,8 @@ https://live1.acangroup.org:1929/publiclive/crtv_sport/playlist.m3u8
 https://broadlio.com/hls/tv/cavi-tv.m3u8
 #EXTINF:-1 tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_Logo_chada_tv_2ee1412d38.png" group-title="境外频道",Chada TV (720p)
 https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/WjHSrHN.png" group-title="境外频道",Champion TV
+https://stream.berosat.live/hls/champion-tv/champion-tv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/rGbTvtZ.png" group-title="境外频道",DRTV International
 https://vps122407.serveur-vps.net/hls/drtv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/G4niWUp.png" group-title="境外频道",Daabaaru TV (1080p)
@@ -131,6 +133,8 @@ https://playtv4k.live/live/ibmsoultv/index.m3u8
 https://lecteur.iconetv.bj/hls/live/streamafrika.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/5qFJtmo.png" group-title="境外频道",Inooro TV
 https://live-onesignal.royalmedia.co.ke/live/T-MxRsFebq6zx7k2QFMbLw.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/bXhEeTC.png" group-title="境外频道",Isibo TV (720p)
+https://5c46fa289c89f.streamlock.net/pub2live/myStream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/FP1aUPw.jpg" group-title="境外频道",Itage TV (480p)
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_011/Stream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/SEgEYjV.png" group-title="境外频道",Jubbaland TV (1080p)
@@ -139,6 +143,8 @@ https://cdn.mediavisionuk.com:9000/jubbaldntv/index.m3u8
 https://livecdn.premiumfree.tv/afxpstr/K24Backup/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/yOBbuCg.png" group-title="境外频道",KBS TV (1080p) [Geo-blocked]
 https://kbstv.co.ug/live/abr/master.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/PsYPzNc.png" group-title="境外频道",KC2 (720p) [Not 24/7]
+http://197.243.19.131:1935/kc2/kc2/chunklist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/IA8Srft.jpg" group-title="境外频道",KTV (Uganda) (1080p)
 https://stream.kingdommediaug.com/ktv/video.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/oIe98p4.png" group-title="境外频道",Kaback TV (1080p)
@@ -218,6 +224,8 @@ https://stream-hls.castr-cdn.com/6a05a899db0ebd344a759542/live_9655bc604f8211f19
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_039/Stream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/IncyJW8.png" group-title="境外频道",Resurrection TV (720p)
 https://1681360479.rsc.cdn77.org/1681360479/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/4nbGvxW.png" group-title="境外频道",Rwanda TV (480p) [Not 24/7]
+http://197.243.19.131:1935/rtv25/rtv/chunklist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/YhdnZHH.png" group-title="境外频道",SABC Lehae (1080p) [Geo-blocked]
 https://sabctretalh.cdn.mangomolo.com/lehae/smil:lehae.stream.smil/master.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/liLta8j.png" group-title="境外频道",SABC News (720p) [Geo-blocked]
@@ -254,6 +262,8 @@ https://stream.hydeinnovations.com/tvwest-flussonic/index.m3u8
 https://sgn-cdn-video.vods2africa.com/Tv-Zimbo/index.fmp4.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/nQNOHJx.png" group-title="境外频道",TV1 (Rwanda) (480p)
 https://live.tv1.rw/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/DeaWC1N.png" group-title="境外频道",TV10 (720p)
+https://5c46fa289c89f.streamlock.net/pub1live/mystream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/VEb631f.png" group-title="境外频道",TV2 (Algeria) (1080p)
 http://185.9.2.18/chid_347/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ReV8R5S.png" group-title="境外频道",TVC (Nigeria) (1080p)
