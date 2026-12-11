@@ -106,7 +106,7 @@ jobs:
           # 推送后主动 purge，让镜像尽快拿到新内容。
           # 先整仓 purge 一次，再对关键文件兜底（接口有频率限制，
           # 不逐个 purge 109 个分片文件；失败也不影响主站发布）。
-          P="https://purge.jsdelivr.net/gh/rogersgarryzn-dev/MY-IPTV@main"
+          P="https://purge.jsdelivr.net/gh/rogersgarryzn-dev/Auto-IPTV@main"
           ok=0; fail=0
           try() {
             if curl -sSf --max-time 20 -o /dev/null "$1" 2>/dev/null; then

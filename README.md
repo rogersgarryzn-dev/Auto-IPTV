@@ -33,10 +33,10 @@ dist/ext/
 示例订阅地址：
 
 ```
-.../MY-IPTV/iptv.m3u                完整版
-.../MY-IPTV/ext/country/us.m3u      只看美国台
-.../MY-IPTV/ext/region/欧洲.m3u      只看欧洲台
-.../MY-IPTV/ext/local.m3u           只看地方台
+.../Auto-IPTV/iptv.m3u                完整版
+.../Auto-IPTV/ext/country/us.m3u      只看美国台
+.../Auto-IPTV/ext/region/欧洲.m3u      只看欧洲台
+.../Auto-IPTV/ext/local.m3u           只看地方台
 ```
 
 ```

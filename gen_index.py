@@ -8,8 +8,8 @@ import datetime
 
 DIST = "dist"
 EXT = os.path.join(DIST, "ext")
-SITE = "rogersgarryzn-dev.github.io/MY-IPTV"
-JSD = "cdn.jsdelivr.net/gh/rogersgarryzn-dev/MY-IPTV@main/dist"
+SITE = "rogersgarryzn-dev.github.io/Auto-IPTV"
+JSD = "cdn.jsdelivr.net/gh/rogersgarryzn-dev/Auto-IPTV@main/dist"
 
 MAIN_FILES = [
     # path, title, sub, note, cls, icon, 搜索别名
