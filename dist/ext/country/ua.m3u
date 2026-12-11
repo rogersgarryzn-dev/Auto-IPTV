@@ -16,6 +16,8 @@ https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8
 https://api-tv.ipnet.ua/api/v1/manifest/2118742539.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/9Ll0BIo.png" group-title="境外频道",Channel 7 Ukraine (720p)
 http://cdn10.live-tv.od.ua:8081/7tvod/7tvod-abr/7tvod/7tvod/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/O9nQ5po.png" group-title="境外频道",Cherniveckiy promin (720p)
+https://langate.tv/promin/live_720/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/3cjaXIF.png" group-title="境外频道",DIM
 https://dash2.antik.sk/live/telekanal_dim/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/xq6p9BZ.png" group-title="境外频道",Dacha (1080p)
@@ -70,8 +72,6 @@ https://filmtvgroup.hopto.org:8080/NovosilkiTB/index.m3u8
 https://stream.otv.ua/memfs/028e5947-073f-4b4e-a47f-70e59ca3ee36.m3u8
 #EXTINF:-1 tvg-logo="https://i.ibb.co/Bj4T9wB/logo-Orbita-fin14.png" group-title="境外频道",Orbita TV (360p) [Not 24/7]
 http://ftp.orbita.dn.ua/hls/orbita.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/WDHoSVz.png" group-title="境外频道",PTV (Ukraine) (720p)
-https://cdn15.live-tv.cloud/ua_infinitas_tv/hrpl-abr/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/osTQLED.png" group-title="境外频道",Pershyi (1080p)
 https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/8qdc6aO.png" group-title="境外频道",Pervyy gorodskoy. Odessa (576p)
@@ -94,8 +94,9 @@ https://dash2.antik.sk/live/test_rybalka_tv_atktv/playlist.m3u8
 http://cdn10.live-tv.od.ua:8081/sk1zt/sk1zt720p/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/S1h1t0G.png" group-title="境外频道",Sfera-TV (720p)
 http://cdn10.live-tv.od.ua:8081/sferarv/sferarv-abr/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/FfYVCJC.png" group-title="境外频道",Simon (720p) [Geo-blocked]
-https://hls.simon.ua/live-HD/live/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/GPXrpJC.png" group-title="境外频道",Suspilne. Donbas
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+http://138.201.201.47/playlist.php?id=suspilne-donbas
 #EXTINF:-1 tvg-logo="https://i.imgur.com/g84PWbj.png" group-title="境外频道",Suspilne. Vinnytsia (1080p) [Geo-blocked]
 https://cdn15.live-tv.cloud/suspvin/1080i/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/VnAgQA4.png" group-title="境外频道",Svarozhychy (1080p)

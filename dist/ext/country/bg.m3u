@@ -27,8 +27,6 @@ https://d3bxvshzgfq6in.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://tv1.cloudcdn.bg/temp/livestream.m3u8
 #EXTINF:-1 group-title="境外频道",TV Shumen
 http://109.104.223.124/hls/stream1.m3u8
-#EXTINF:-1 tvg-logo="https://tvsb.bg/theme/images/logo.png" group-title="境外频道",TV Spravedliva Bulgariya
-https://tv.tvsb.bg/112.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/DvBboqe.png" group-title="境外频道",TV Zagora (576p)
 http://zagoratv.ddns.net:8080/tvzagora.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/062jkXw.png" group-title="境外频道",This is Bulgaria HD (1080p)

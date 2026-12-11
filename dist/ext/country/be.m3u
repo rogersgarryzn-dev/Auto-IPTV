@@ -32,5 +32,3 @@ https://live.vrtcdn.be/groupa/live/66a9668e-b37b-4de2-878e-0218563b2dd2/live.ism
 https://hlspackager.akamaized.net/live/DB/STERK_TV/HLS/STERK_TV.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/TuIAkA3.png" group-title="境外频道",Telesambre (504p)
 https://dlgt0tdl2hpq3.cloudfront.net/rtbf/clr-rtbf/2f00284b/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/wvKe8mi.png" group-title="境外频道",WTV (1080p)
-https://wtvlive.b-cdn.net/playlist.m3u8
