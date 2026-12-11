@@ -12,6 +12,8 @@ https://live.krongkhmernews.com.kh/livebayontv/bayontvhd.stream/playlist.m3u8
 https://ip.pdtvhd.com/Khmer/streams/CTNHD.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/jgVJt2G.png" group-title="境外频道",CTV 9 (1080p)
 http://43.252.18.195:5080/live/streams/ctv9_hd_playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/yrdr4Po.png" group-title="境外频道",CTV8 HD
+https://ip.pdtvhd.com/Khmer/streams/CTV8HD.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/EuYhS9Z.png" group-title="境外频道",EAC News TV
 https://live.eac-news.com/LiveApp/streams/eacnews.m3u8
 #EXTINF:-1 tvg-logo="https://elearning.ebc.edu.kh/pluginfile.php/1/theme_remui/logo/1770608989/ebc-logo.png" group-title="境外频道",EBC General Education (720p) [Not 24/7]
@@ -20,6 +22,13 @@ https://iptv.ebc.edu.kh/iptv/channel/1.m3u8
 https://iptv.ebc.edu.kh/iptv/channel/2.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/bV6sawt.png" group-title="境外频道",Fresh News (720p)
 http://streaming-android.freshnewsasia.tv:1935/live/ngrp:myStream_all/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/SNTf2r3.png" group-title="境外频道",Komsan TV [Not 24/7]
+http://tv.cootel.com.kh:8077/streams/d/Komsan/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/TilslGU.png" group-title="境外频道",MSJ TV (1080p)
+#EXTVLCOPT:http-referrer=https://www.iptvservice.site/
+https://live-ali7.tv360.metfone.com.kh/live/myStream/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/lhxRefQ.png" group-title="境外频道",My TV (Cambodia) (576p)
+https://live.happywatch99.com/mytvhdtv/c83cc584a878608f6b36a9717bd7a8ab.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/SoBhuIb.png" group-title="境外频道",NTV (Cambodia)
 http://43.252.18.195:5080/LiveApp/streams/ntvhd.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/wLzVdeT.png" group-title="境外频道",One TV E-School Cambodia (1080p)

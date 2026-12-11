@@ -2,10 +2,14 @@
 # 境外 · GT
 #EXTINF:-1 tvg-logo="https://i.imgur.com/DVC5w6H.png" group-title="境外频道",Aurora Media Films (720p)
 https://cdn.streamhispanatv.net:3417/live/auroramflive.m3u8
+#EXTINF:-1 tvg-logo="https://i.ibb.co/VBJhHkJ/Fda27b8e352949c39c8d88de33a284a4.png" group-title="境外频道",BD Television (720p)
+https://stream.oursnetworktv.com/latin/telegtmb/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/2Sekew2.png" group-title="境外频道",Barbe TV (720p) [Not 24/7]
 https://cdn.streamhispanatv.net:3549/live/barbetvlive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ygNKJXx.png" group-title="境外频道",Canal 100 Chinique (1080p)
 https://183.giatvcdn.com/giatv/giatv-chinique100tvenvivo/chinique100tvenvivo/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/nmlBLpI.png" group-title="境外频道",Canal 11 (Guatemala) (1080p)
+http://168.228.44.241:9999/play/a01m/index.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/f2/Canal_13_Guatemala_Logo.svg" group-title="境外频道",Canal 13 (Guatemala) (720p)
 http://168.196.127.137:6001/play/a064/index.m3u8
 #EXTINF:-1 tvg-logo="https://scontent.fgua13-1.fna.fbcdn.net/v/t39.30808-6/841533063_2004411224260271_3379917015417336204_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s960x960&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=hMG-8Vr_VJcQ7kNvwGTXw7g&_nc_oc=Adr_H8nFtoVtkkocFCfnj8k3-dcY1haZjkf_31ptYbwkvoXA6QQRo6-P-DKaKT-ZKqHBxKVcVpa0QhBTTl_2bSur&_nc_zt=23&_nc_ht=scontent.fgua13-1.fna&_nc_gid=WsfZOEA4uGDavxF5-Ldntw&_nc_ss=7b3a8&oh=00_AQQ8xEJjbZfwX9Rekt6bH-vgHf2l8OhcgEfeIPQhO4O2dw&oe=6B0D1507" group-title="境外频道",Canal 13 Chiquimula (720p)
@@ -18,16 +22,32 @@ http://181.119.177.253:8000/play/a03o/index.m3u8
 https://stream.meteorito.cloud:1947/canal6/smil:canal6.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/0/05/Canal_7_Guatemala_2022.png" group-title="境外频道",Canal 7 (720p)
 http://181.119.177.253:8000/play/a03n/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/XiszuLl.png" group-title="境外频道",Canal Visof (720p)
+https://stream.oursnetworktv.com/latin/Visof/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/13Kb6Lp.png" group-title="境外频道",Carinosa TV (720p) [Not 24/7]
+https://cdn.streamhispanatv.net:3110/live/carinosatvlive.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/gUiIC8E.png" group-title="境外频道",GTV (Guatemala) (768p) [Not 24/7]
+https://cdn.streamhispanatv.net:3126/live/genesistvlive.m3u8
+#EXTINF:-1 tvg-logo="https://i.ibb.co/YfVmfwV/83ff2da28cae14bc47bb07e976bef578.png" group-title="境外频道",Gardenias TV (720p) [Not 24/7]
+https://stream.oursnetworktv.com/latin/gardeniasTv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/mbmHPnO.png" group-title="境外频道",Guatevision (1080p)
 http://200.115.120.1:8000/play/ca066/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/k1oW0C6.png" group-title="境外频道",Jacal Canal 5 (720p) [Not 24/7]
+https://stream.oursnetworktv.com/latin/jacaltv/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/YRSv2Tf.png" group-title="境外频道",Knal 4 Quiche (720p) [Not 24/7]
+https://cdn.streamhispanatv.net:3482/live/knal4gtlive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/3XuwlkQ.jpg" group-title="境外频道",MAS TV
 https://cdn.streamhispanatv.net:3011/live/mastvgtlive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/UC8WrEN.jpg" group-title="境外频道",Maxivision TV (720p)
 https://video03.logicahost.com.br/maxivisiontv/maxivisiontv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/6bdj2BV.jpg" group-title="境外频道",Multivision Canal 3 (720p) [Not 24/7]
 https://stream.digitalgt.com:3136/live/multivisionlive.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/wLjSSo2.jpg" group-title="境外频道",Multivision Sports (720p) [Not 24/7]
+https://stream.digitalgt.com:3605/live/multivisionsportslive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/mBNOSzl.png" group-title="境外频道",Nim TV (720p) [Not 24/7]
 https://cdn.streamhispanatv.net:3210/live/nimtvgtlive.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/sknLXZI.jpeg" group-title="境外频道",Nuestra Imagen TV (720p)
+https://live.tvcontrolcp.com:1936/tvnitelevision/tvnitelevision/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/569xc5o.png" group-title="境外频道",Radio Coatan Canal 21
 https://s2.tvdatta.com:3112/hybrid/play.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/VShjB3o.png" group-title="境外频道",SAS TV (720p)
@@ -42,10 +62,18 @@ https://cdn.streamhispanatv.net:3409/live/soltvlive.m3u8
 https://cdn.streamhispanatv.net:3819/live/tvflorecialive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/BGFa4OO.png" group-title="境外频道",TV Maya (480p)
 https://5ca9af4645e15.streamlock.net/mayas/videomayas/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/dGSfHCj.png" group-title="境外频道",TV Tun (240p) [Not 24/7]
+https://cdn.streamhispanatv.net:3832/live/tvtunlive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/jdnHci0.png" group-title="境外频道",TVS Retro (720p)
 https://cdn.streamhispanatv.net:3531/live/tvsretrogtlive.m3u8
 #EXTINF:-1 tvg-logo="https://www.telecostaescuintla.com/gallery_gen/f57408fa00aca6d969248be4b56b48e6.png" group-title="境外频道",Telecosta (720p)
 https://tv91.hostingnuclear.com:19360/telecosta/telecosta.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/HisGao7.png" group-title="境外频道",Telemax (Guatemala) (720p) [Not 24/7]
+https://cdn.streamhispanatv.net:3824/live/telemaxlive.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/XNiXqgj.png" group-title="境外频道",Tunevision (1080p) [Not 24/7]
+https://cdn.streamhispanatv.net:3852/live/tunevisionlive.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/VE5OrU7.png" group-title="境外频道",Unica TV (720p) [Not 24/7]
+https://cdn.streamhispanatv.net:3642/live/unicatvlive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/oPJlbNf.png" group-title="境外频道",Vea Canal (720p)
 http://181.78.106.127:5000/play/ca090/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/S0JrfIl.png" group-title="境外频道",Vision TV (720p)

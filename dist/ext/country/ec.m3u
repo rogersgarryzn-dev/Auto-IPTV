@@ -14,8 +14,14 @@ https://tvdatta.com:3578/live/antenaunolive.m3u8
 https://stmv6.voxtvhd.com.br/vacantveo2/vacantveo2/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/LMoIpU2.jpg" group-title="境外频道",Canal Sur (1080p)
 https://canalsur.streamseguro.com/hls/canalsur-master.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/mkf2TJ6.png" group-title="境外频道",Ciracu TV (720p) [Not 24/7]
+https://cloud37.ecuatel.com/ciracutv/live/manifest.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/oukGx28.png" group-title="境外频道",Curiquingue TV (1080p)
 https://live.teve.pro/live/oscar-martinez/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/6125FPV.jpg" group-title="境外频道",Duende Tv (720p) [Not 24/7]
+https://live.fansplay.tv/livestreams/21.GdPGZIRcwzZ9vgE5.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/8k8DsBL.png" group-title="境外频道",Duran TV (480p) [Not 24/7]
+https://cloudvideo.servers10.com:8081/8074/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/pVlZUSV.png" group-title="境外频道",Ecotel TV (720p)
 https://ecoteltv.streamseguro.com:5443/LiveApp/streams/streaming.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/hj6EYwe.png" group-title="境外频道",Ecuador TV (1080p)
@@ -28,12 +34,16 @@ https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8
 https://avm.ecuamedia.net/educatv/live/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Wj5ZaJw.png" group-title="境外频道",El Canal del Futbol (576p)
 http://186.33.57.100:8000/play/a2bk/index.m3u8
+#EXTINF:-1 tvg-logo="https://www.vivalivetv.com/public/files/shows/0/1/3708-294x165-FFFFFF.jpg" group-title="境外频道",GM7 Digital [Not 24/7]
+https://s2.tvdatta.com:3858/live/gm7digitallive.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/94/Gamavisi%C3%B3n2018new.png" group-title="境外频道",Gamavision (1080p)
 http://181.78.211.244:8000/play/a0a2/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/1vlZA6O.png" group-title="境外频道",Gaviota TV [Not 24/7]
 https://gaviotatv.streamseguro.com:3195/live/gaviotatvlive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/koMQZNX.png" group-title="境外频道",Hechos Ecuador (1080p) [Not 24/7]
 https://online.hechosecuador.com:5443/WebRTCApp/streams/hechosecuador.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/2WirGqb.png" group-title="境外频道",Inti TV (1080p) [Not 24/7]
+https://5e2f36bc1c433.streamlock.net/inti/inti-network.stream/.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/19FN4Lp.png" group-title="境外频道",La Nueva Radio TV 97.7 (1080p)
 https://sv72.ecuaradiotv.net/lanuevatv/live/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/YjgYYH3.png" group-title="境外频道",LatacungaTV (360p)
@@ -50,12 +60,16 @@ http://205.235.6.29:8000/play/a0wp/index.m3u8
 https://play.once.net.ec/play/Ily2oYdd3E1fi9wK2zORoRovFU9P5xM0g3CNVK2MT0M/.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ez1NxwJ.jpg" group-title="境外频道",Marca TV (1080p)
 http://200.7.219.221:8088/live/livetv/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9rU6yWo.jpg" group-title="境外频道",Mario Pinto TV (720p) [Not 24/7]
+https://eu1.servers10.com:8081/8028/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/rlFAtnO.jpeg" group-title="境外频道",Maxivision Canal 8 (1080p)
 http://181.119.97.124:8080/play/a00w/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/uu8Clh2.png" group-title="境外频道",Mel Radio TV (720p)
 https://mediacp.zonaradio.net/hls/meltv/meltv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/5aj9LXp.jpeg" group-title="境外频道",Milenium Tvi (1080p)
 https://app.viloud.tv/hls/channel/c8984eee3163b175a0c725860f53749d.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/IHKBGmu.png" group-title="境外频道",Multicanal Catamayo (720p) [Not 24/7]
+https://multicanal.streamseguro.com:5443/LiveApp/streams/streaming.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/MLzcPgT.jpg" group-title="境外频道",Nortvision (720p)
 https://server.asilivehd.com/live/nortvisi.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/4r2Ycju.png" group-title="境外频道",Nuka TV (720p) [Not 24/7]
@@ -66,6 +80,8 @@ https://stream.oromar.tv/hls/oromartv_hi/index.m3u8
 https://stream.oromar.tv/hls/camriva/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/XyBKaXI.png" group-title="境外频道",Planeta Channel [Not 24/7]
 https://vs20.live.opencaster.com/planetachannel_089eff6d/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/TZqOINg.png" group-title="境外频道",Plus TV (Ecuador) (720p) [Not 24/7]
+https://plustv.streamseguro.com:5443/LiveApp/streams/streaming.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/CYldC2R.png" group-title="境外频道",Puruwa TV (1080p)
 https://live.tvcontrolcp.com:1936/puruwatv/puruwatv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/dvP2yqB.png" group-title="境外频道",RTRTV (1080p)
@@ -98,13 +114,22 @@ http://45.224.97.181:9999/Teleamazonas/index.m3u8
 https://cloudpro.servidoresdestream.com:8081/8020/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/whIRrjo.png" group-title="境外频道",Telerama (240p) [Not 24/7]
 https://play.once.net.ec/telerama/live.tv/538.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/D1BBTv8.png" group-title="境外频道",Telesucesos (720p) [Not 24/7]
+#EXTVLCOPT:http-referrer=https://ticsbalancer.ticsecuador.com.ec:4444/TeleSucesos/play.html?name=UIO-HD
+https://ticsbalancer.ticsecuador.com.ec:4444/TeleSucesos/streams/UIO-HD_adaptive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/9d02qUU.jpeg" group-title="境外频道",TvOro (1080p)
 http://45.187.0.19:9090/tvusa/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ligysaM.jpg" group-title="境外频道",UCSG TV (1080p)
 https://webcato.laouy.win/canal/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Tf0BF2q.jpg" group-title="境外频道",UEBI TV Online (720p) [Not 24/7]
+https://ventaxtv.com:3575/live/uebilive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/1rluyB7.png" group-title="境外频道",UNIANDES TV (720p) [Not 24/7]
 https://video.compuwebecuador.com:3323/live/uniandeslive.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/KcdrOFh.jpg" group-title="境外频道",UTV (Ecuador) (1080p) [Geo-blocked]
+https://streaming.utn.edu.ec/hls/canal1.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/HQGBqGU.png" group-title="境外频道",Unsion TV (1080p)
 http://provedores.unsion.tv:8081/srt/1/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/pJNx1za.png" group-title="境外频道",Wuan+
 https://7.innovatestream.pe:19360/ecuadortest/ecuadortest.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/6q0Gp9R.png" group-title="境外频道",Zaracay TV (1080p) [Not 24/7]
+https://video2.makrodigital.com/zaracay/zaracay/playlist.m3u8

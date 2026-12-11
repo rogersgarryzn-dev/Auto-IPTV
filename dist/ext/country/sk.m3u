@@ -7,6 +7,9 @@ https://dash4.antik.sk/live/test_infokanal_tizen/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/2qf67zW.png" group-title="境外频道",Arena Sport 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
 http://88.212.15.50/live/test_arenasport/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Yq3Jf19.png" group-title="境外频道",Arena Sport 2
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
+http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ft10wQn.png" group-title="境外频道",Dvojka
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 http://88.212.15.50/live/test_dvojka_25p/playlist.m3u8
@@ -33,16 +36,28 @@ http://88.212.15.50/live/test_prima_plus_25p/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://www.jojgroup.sk/wp-content/uploads/PRIMA-LOVE-1.png" group-title="境外频道",Prima love SK (1080p)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
 http://88.212.15.50/live/prima_love_avc_25p/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/WlF6tlZ.png" group-title="境外频道",Regio TV (406p)
+http://tv.geniusnet.sk:8081/regiotv/pl.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/1qJMmBu.png" group-title="境外频道",Senzi (720p)
 http://lb.streaming.sk/senzi/stream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/oAtcxNZ.png" group-title="境外频道",Sport (Slovakia) (1080p)
 http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/59LpYoF.png" group-title="境外频道",TV Brezova (540p)
+http://95.105.193.219:88/hls/tvb.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/LqGT8o9.png" group-title="境外频道",TV Central (540p)
 https://arenasportslovakia.ddns.net/hls/cetv2.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/qTOnPXe.png" group-title="境外频道",TV DK (486p) [Not 24/7]
+http://80.94.54.11:1935/live/dolnykubin1/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/CkvB3af.png" group-title="境外频道",TV Liptov (1080p)
 http://95.105.255.137:1935/tvturiec/tvliptov.stream/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/xN1CJol.png" group-title="境外频道",TV LocAll (406p)
+http://tv.geniusnet.sk:8081/localltv/pl.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/mAMyTkq.png" group-title="境外频道",TV Lux (Slovakia) (720p) [Not 24/7]
+https://stream.tvlux.sk/lux/ngrp:lux.stream_all/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/IOJ6rcb.jpeg" group-title="境外频道",TV Mistral
 https://dash3.antik.sk/live/test_mistral_atktv/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9f9VmvF.png" group-title="境外频道",TV Myjava (540p)
+http://95.105.193.219:88/hls/tvm.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/hsJsu3I.png" group-title="境外频道",TV NRSR (720p) [Not 24/7]
 https://n11.stv.livebox.sk/stv-tv/stv4.stream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/iwWyG1A.png" group-title="境外频道",TV Nitricka
@@ -51,10 +66,26 @@ https://dash4.antik.sk/live/test_nitricka/playlist.m3u8
 https://public.live.rebit.tv/live/20750f0b-e12d-4915-a4c3-47c5db9ccbf6/main.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/JRD9YIY.png" group-title="境外频道",TV Povazie (1080p)
 https://dash3.antik.sk/live/test_povazie/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/CGckMyx.png" group-title="境外频道",TV Raj (720p) [Not 24/7]
+https://ottst05.flexitv.sk/2827-tv-pc.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/r7avFBX.png" group-title="境外频道",TV Romana (720p)
 http://88.212.7.11/live/test_tv_romana_web_player/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/bUGuntH.png" group-title="境外频道",TV Ruzinov (1080p) [Not 24/7]
 http://lb.streaming.sk/tvruzinov/stream/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/ckm2oLD.png" group-title="境外频道",TV Sen (540p)
+http://95.105.193.219:88/hls/tvsen.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/oQSee9S.png" group-title="境外频道",TV Severka (576p) [Not 24/7]
+http://88.212.7.11/live/test_severka_web_player/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/GB8fMoJ.png" group-title="境外频道",TV Skalica (540p)
+http://95.105.193.219:88/hls/tvs.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/kerkvRX.png" group-title="境外频道",TV Stara Tura (540p)
+http://95.105.193.219:88/hls/tvst.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Qw3NeLA.png" group-title="境外频道",TV Vega (576p) [Not 24/7]
+http://88.212.7.11/live/test_tv_vega_web_player/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Cx1GLbo.png" group-title="境外频道",TV Vita
+https://dash3.antik.sk/live/test_vita/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Z7URrp1.png" group-title="境外频道",TV8 (Slovakia) (576p)
+http://109.74.145.11:1935/tv8/ngrp:tv8.stream_all/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Sco4x8t.png" group-title="境外频道",TV9 (Slovakia)
 https://dash4.antik.sk/live/test_tv9/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/QG0iZlG.png" group-title="境外频道",TVT (Slovakia) (486p)
@@ -65,6 +96,8 @@ https://5ca49f2417d90.streamlock.net/mocenok/livestream/playlist.m3u8
 https://dash3.antik.sk/live/turbo_tv_avc_25p/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://web02.antik.sk/assets/img/channels/247e7974b5eeaeda06744f312d2bbc51.svg" group-title="境外频道",VIA TV
 http://88.212.15.50/live/via_tv/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/7EL3VZ5.png" group-title="境外频道",VIO TV (480p)
+http://slovanet-livestream.ceelabs.com:1935/live/VioTV.stream_transcoded/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/D72Y1IB.png" group-title="境外频道",Zapadoslovenska TV
 https://dash2.antik.sk/live/test_zapadoslovenska/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/gRFQ35W.png" group-title="境外频道",ducktv HD

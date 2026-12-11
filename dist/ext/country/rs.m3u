@@ -2,6 +2,9 @@
 # 境外 · RS
 #EXTINF:-1 tvg-logo="https://i.imgur.com/tOlN5Rz.png" group-title="境外频道",Belle Amie (1080p)
 http://93.86.254.37:52935/live/web/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9wdEHRf.png" group-title="境外频道",Informer TV (720p)
+#EXTVLCOPT:http-referrer=https://informer.rs/
+https://edge-rs-01.maksnet.tv/informertv-secure/web/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://www.ktv.rs/wp-content/uploads/2024/03/KTV-LOGO-ZA-SAJT.png" group-title="境外频道",KTV (Serbia) (1080p)
 https://ktvuzivo.rs/memfs/aa5f6ceb-b0e8-46a1-becf-348613489702.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/HBPnUD5.png" group-title="境外频道",Kurir TV (720p)
