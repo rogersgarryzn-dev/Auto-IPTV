@@ -86,8 +86,6 @@ https://dash2.antik.sk/live/kvartal_tv/playlist.m3u8
 https://cdn15.live-tv.cloud/ua_infinitas_tv/rada-abr/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/qL1uNlW.png" group-title="境外频道",Renome TV (576p)
 http://85.238.112.40:8810/hls_sec/online/list-renome.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/LyA3kBR.png" group-title="境外频道",Reporter (720p)
-http://cdn1.live-tv.od.ua:8081/31chod/31chod-abr/31chod/31chod/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/ytz7jYV.png" group-title="境外频道",Rivne 1 (720p)
 https://cdn1.live-tv.cloud/rivne1/rivne1-abr/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/NafW0xT.png" group-title="境外频道",Rybalka (1080p)
@@ -98,9 +96,6 @@ http://cdn10.live-tv.od.ua:8081/sk1zt/sk1zt720p/playlist.m3u8
 http://cdn10.live-tv.od.ua:8081/sferarv/sferarv-abr/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/FfYVCJC.png" group-title="境外频道",Simon (720p) [Geo-blocked]
 https://hls.simon.ua/live-HD/live/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/GPXrpJC.png" group-title="境外频道",Suspilne. Donbas
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-http://138.201.201.47/playlist.php?id=suspilne-donbas
 #EXTINF:-1 tvg-logo="https://i.imgur.com/g84PWbj.png" group-title="境外频道",Suspilne. Vinnytsia (1080p) [Geo-blocked]
 https://cdn15.live-tv.cloud/suspvin/1080i/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/VnAgQA4.png" group-title="境外频道",Svarozhychy (1080p)

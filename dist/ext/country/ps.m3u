@@ -32,7 +32,5 @@ https://mn-nl.mncdn.com/palabroad/live/playlist.m3u8
 https://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/4Cyz4Bn.png" group-title="境外频道",Shabab FM (720p) [Not 24/7]
 https://streaming.zaytonatube.com:8081/ShababFM/shabab/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/jdr22Sk.jpeg" group-title="境外频道",Watar TV (720p) [Not 24/7]
-http://htvint.mada.ps:8889/orient/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/sf2A9vT.png" group-title="境外频道",Wattan TV (720p)
 https://htvmada.mada.ps:4443/wattan/index.m3u8

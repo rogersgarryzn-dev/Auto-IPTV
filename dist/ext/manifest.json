@@ -1,27 +1,27 @@
 {
- "generated": 8053,
+ "generated": 8012,
  "categories": {
   "core.m3u": [
    "精选频道",
-   129
+   134
   ],
   "local.m3u": [
    "地方台",
-   142
+   139
   ],
   "intl.m3u": [
    "境外频道",
-   7198
+   7156
   ],
   "music.m3u": [
    "音乐频道",
-   584
+   583
   ]
  },
  "regions": {
   "region/europe.m3u": [
    "欧洲",
-   2387
+   2347
   ],
   "region/north-america.m3u": [
    "北美",
@@ -29,43 +29,43 @@
   ],
   "region/south-america.m3u": [
    "南美",
-   756
+   757
   ],
   "region/south-asia.m3u": [
    "南亚",
-   646
+   637
   ],
   "region/west-asia.m3u": [
    "西亚",
-   435
+   434
   ],
   "region/central-america.m3u": [
    "中美洲加勒比",
-   328
+   326
   ],
   "region/unknown.m3u": [
    "未知地区",
-   328
+   323
   ],
   "region/southeast-asia.m3u": [
    "东南亚",
-   269
+   283
   ],
   "region/africa.m3u": [
    "非洲",
-   154
+   153
   ],
   "region/east-asia.m3u": [
    "东亚",
-   93
+   92
   ],
   "region/oceania.m3u": [
    "大洋洲",
-   37
+   38
   ],
   "region/central-asia.m3u": [
    "中亚",
-   25
+   26
   ],
   "region/other.m3u": [
    "其他",
@@ -75,15 +75,15 @@
  "countries": {
   "country/us.m3u": [
    "美国(us)",
-   1577
+   1573
   ],
   "country/in.m3u": [
    "印度(in)",
-   591
+   582
   ],
   "country/de.m3u": [
    "德国(de)",
-   307
+   302
   ],
   "country/se.m3u": [
    "瑞典(se)",
@@ -91,15 +91,15 @@
   ],
   "country/ru.m3u": [
    "俄罗斯(ru)",
-   251
+   218
   ],
   "country/es.m3u": [
    "西班牙(es)",
-   188
+   185
   ],
   "country/do.m3u": [
    "多米尼加(do)",
-   183
+   178
   ],
   "country/it.m3u": [
    "意大利(it)",
@@ -111,11 +111,11 @@
   ],
   "country/fr.m3u": [
    "法国(fr)",
-   145
+   143
   ],
   "country/cl.m3u": [
    "智利(cl)",
-   141
+   138
   ],
   "country/pl.m3u": [
    "波兰(pl)",
@@ -123,39 +123,39 @@
   ],
   "country/tr.m3u": [
    "土耳其(tr)",
-   123
-  ],
-  "country/br.m3u": [
-   "巴西(br)",
-   121
+   125
   ],
   "country/ar.m3u": [
    "阿根廷(ar)",
-   119
+   122
+  ],
+  "country/br.m3u": [
+   "巴西(br)",
+   120
   ],
   "country/pe.m3u": [
    "秘鲁(pe)",
-   112
+   110
   ],
   "country/nl.m3u": [
    "荷兰(nl)",
-   106
+   107
   ],
   "country/uk.m3u": [
    "英国(uk)",
-   106
+   107
   ],
   "country/hu.m3u": [
    "匈牙利(hu)",
-   104
+   105
   ],
   "country/mx.m3u": [
    "墨西哥(mx)",
-   98
+   102
   ],
   "country/id.m3u": [
    "印尼(id)",
-   95
+   97
   ],
   "country/ir.m3u": [
    "伊朗(ir)",
@@ -163,15 +163,15 @@
   ],
   "country/co.m3u": [
    "哥伦比亚(co)",
-   75
+   77
   ],
   "country/cz.m3u": [
    "捷克(cz)",
-   72
+   74
   ],
   "country/vn.m3u": [
    "越南(vn)",
-   68
+   73
   ],
   "country/ca.m3u": [
    "加拿大(ca)",
@@ -179,62 +179,62 @@
   ],
   "country/gr.m3u": [
    "希腊(gr)",
-   55
-  ],
-  "country/ec.m3u": [
-   "厄瓜多尔(ec)",
-   53
-  ],
-  "country/ua.m3u": [
-   "乌克兰(ua)",
-   52
-  ],
-  "country/th.m3u": [
-   "泰国(th)",
-   51
+   56
   ],
   "country/ve.m3u": [
    "委内瑞拉(ve)",
+   54
+  ],
+  "country/ua.m3u": [
+   "乌克兰(ua)",
+   50
+  ],
+  "country/th.m3u": [
+   "泰国(th)",
    49
   ],
   "country/bo.m3u": [
    "BO(bo)",
-   46
+   49
+  ],
+  "country/ec.m3u": [
+   "厄瓜多尔(ec)",
+   48
   ],
   "country/il.m3u": [
    "以色列(il)",
    39
   ],
-  "country/kr.m3u": [
-   "韩国(kr)",
-   35
+  "country/cn.m3u": [
+   "中国(cn)",
+   34
   ],
   "country/sk.m3u": [
    "SK(sk)",
+   33
+  ],
+  "country/kr.m3u": [
+   "韩国(kr)",
+   33
+  ],
+  "country/hn.m3u": [
+   "HN(hn)",
    33
   ],
   "country/cr.m3u": [
    "CR(cr)",
    32
   ],
-  "country/cn.m3u": [
-   "中国(cn)",
-   32
-  ],
-  "country/py.m3u": [
-   "PY(py)",
-   31
+  "country/au.m3u": [
+   "澳大利亚(au)",
+   30
   ],
   "country/iq.m3u": [
    "伊拉克(iq)",
-   31
+   30
   ],
-  "country/hn.m3u": [
-   "HN(hn)",
-   31
-  ],
-  "country/au.m3u": [
-   "澳大利亚(au)",
+  "country/py.m3u": [
+   "PY(py)",
    29
   ],
   "country/at.m3u": [
@@ -243,7 +243,7 @@
   ],
   "country/gt.m3u": [
    "GT(gt)",
-   24
+   25
   ],
   "country/pk.m3u": [
    "巴基斯坦(pk)",
@@ -257,40 +257,40 @@
    "RS(rs)",
    22
   ],
-  "country/pt.m3u": [
-   "葡萄牙(pt)",
+  "country/bg.m3u": [
+   "保加利亚(bg)",
    21
   ],
   "country/ng.m3u": [
    "尼日利亚(ng)",
    21
   ],
-  "country/bg.m3u": [
-   "保加利亚(bg)",
-   20
-  ],
-  "country/kh.m3u": [
-   "KH(kh)",
+  "country/pt.m3u": [
+   "葡萄牙(pt)",
    19
   ],
   "country/ch.m3u": [
    "瑞士(ch)",
    19
   ],
-  "country/be.m3u": [
-   "比利时(be)",
-   16
+  "country/mm.m3u": [
+   "MM(mm)",
+   18
   ],
-  "country/ps.m3u": [
-   "PS(ps)",
-   16
+  "country/kh.m3u": [
+   "KH(kh)",
+   18
   ],
   "country/by.m3u": [
    "BY(by)",
    16
   ],
-  "country/qa.m3u": [
-   "QA(qa)",
+  "country/be.m3u": [
+   "比利时(be)",
+   15
+  ],
+  "country/ps.m3u": [
+   "PS(ps)",
    15
   ],
   "country/jo.m3u": [
@@ -302,6 +302,7 @@
   "us": "美国",
   "ua": "乌克兰",
   "nl": "荷兰",
+  "za": "南非",
   "ge": "GE",
   "au": "澳大利亚",
   "ma": "MA",
@@ -316,6 +317,7 @@
   "py": "PY",
   "il": "以色列",
   "ru": "俄罗斯",
+  "mm": "MM",
   "ar": "阿根廷",
   "it": "意大利",
   "ci": "CI",
@@ -356,13 +358,11 @@
   "eg": "埃及",
   "lb": "LB",
   "ly": "LY",
-  "ye": "YE",
   "sy": "SY",
   "cy": "CY",
   "jo": "JO",
   "hn": "HN",
   "tm": "TM",
-  "ec": "厄瓜多尔",
   "bo": "BO",
   "vn": "越南",
   "bd": "孟加拉",
@@ -378,10 +378,12 @@
   "aw": "AW",
   "id": "印尼",
   "tt": "TT",
+  "gt": "GT",
   "az": "AZ",
+  "ec": "厄瓜多尔",
   "tj": "TJ",
   "bh": "BH",
-  "gt": "GT",
+  "cd": "CD",
   "ug": "UG",
   "ng": "尼日利亚",
   "by": "BY",
@@ -391,7 +393,6 @@
   "pr": "PR",
   "la": "LA",
   "rw": "RW",
-  "bi": "BI",
   "sv": "SV",
   "uy": "UY",
   "ni": "NI",
@@ -401,7 +402,6 @@
   "jp": "日本",
   "bb": "BB",
   "vg": "VG",
-  "tg": "TG",
   "mv": "MV",
   "mn": "MN",
   "mk": "MK",
@@ -410,17 +410,14 @@
   "tw": "台湾",
   "hr": "HR",
   "sn": "SN",
-  "tz": "TZ",
   "pa": "PA",
   "dk": "丹麦",
+  "cg": "CG",
   "af": "AF",
-  "mm": "MM",
   "mz": "MZ",
   "tn": "TN",
   "er": "ER",
-  "cd": "CD",
   "gp": "GP",
-  "cg": "CG",
   "fi": "芬兰",
   "bf": "BF",
   "at": "奥地利",
@@ -435,7 +432,6 @@
   "kp": "KP",
   "kw": "KW",
   "lt": "LT",
-  "za": "南非",
   "mo": "澳门",
   "lv": "LV",
   "my": "马来西亚",
@@ -445,13 +441,15 @@
   "gy": "GY",
   "pg": "PG",
   "kn": "KN",
-  "ba": "BA",
   "nc": "NC",
+  "tg": "TG",
   "om": "OM",
   "hk": "香港",
   "ag": "AG",
   "gm": "GM",
   "eh": "EH",
+  "bi": "BI",
+  "ba": "BA",
   "is": "IS",
   "mr": "MR",
   "sm": "SM",
@@ -468,6 +466,7 @@
   "sx": "SX",
   "jm": "JM",
   "va": "VA",
+  "ye": "YE",
   "mq": "MQ"
  },
  "country_region": {
@@ -486,6 +485,7 @@
   "country/py.m3u": "南美",
   "country/il.m3u": "西亚",
   "country/ru.m3u": "欧洲",
+  "country/mm.m3u": "东南亚",
   "country/ar.m3u": "南美",
   "country/it.m3u": "欧洲",
   "country/se.m3u": "欧洲",
@@ -509,10 +509,8 @@
   "country/bg.m3u": "欧洲",
   "country/ae.m3u": "西亚",
   "country/ps.m3u": "西亚",
-  "country/qa.m3u": "西亚",
   "country/jo.m3u": "西亚",
   "country/hn.m3u": "中美洲加勒比",
-  "country/ec.m3u": "南美",
   "country/bo.m3u": "南美",
   "country/vn.m3u": "东南亚",
   "country/co.m3u": "南美",
@@ -522,6 +520,7 @@
   "country/pt.m3u": "欧洲",
   "country/id.m3u": "东南亚",
   "country/gt.m3u": "中美洲加勒比",
+  "country/ec.m3u": "南美",
   "country/ng.m3u": "非洲",
   "country/by.m3u": "欧洲",
   "country/rs.m3u": "欧洲",
