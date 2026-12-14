@@ -2,7 +2,10 @@ name: update-iptv
 
 on:
   schedule:
-    # UTC 19:00 = 北京时间次日 03:00，避开 GitHub 高峰期
+    # UTC 19:00 = 北京时间次日 03:00，避开 GitHub 高峰期。
+    # 注意：GitHub 的 schedule 会排队延迟（实测 +12~15 小时不等），
+    # 高负载时还可能丢弃当次运行，所以这里只当「每日尽力而为的兜底」，
+    # 不要依赖它准时。需要立刻更新时用 workflow_dispatch 手动触发。
     - cron: '0 19 * * *'
   workflow_dispatch:
     inputs:

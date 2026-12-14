@@ -846,7 +846,7 @@ footer{{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
     <p>每日自动采集多个公开源，经频道归一化、跨源去重与三级可用性校验后发布。
        精选版只保留实测可播放的源。</p>
     <div class="hero-badges">
-      <span class="pill"><span class="dot"></span>每日 03:00 自动更新</span>
+      <span class="pill"><span class="dot"></span>每日自动更新</span>
       <span class="pill">三级校验</span>
       <span class="pill">{total_files} 个订阅文件</span>
       <span class="pill">EPG 已配置</span>
