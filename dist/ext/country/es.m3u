@@ -246,8 +246,6 @@ https://streaming013.gestec-video.com/hls/negociostv.m3u8
 http://amaru.dyndns.org:8870/1.m3u8
 #EXTINF:-1 tvg-logo="https://tv.ocionews.com/core/modules/ocionews-tv-platform/assets/channel-logos-cwv/OcioNews-TV-150i.webp?v=20261022" group-title="境外频道",OcioNews TV (1080p)
 https://stream.ocionews.com/ocionews/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/qEJsVal.png" group-title="境外频道",Oizmendi Telebista
-https://zuzenean.oizmendi.eus/hls/z.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/kUhFkVF.png" group-title="境外频道",Onda Algeciras (576p)
 https://cloudtv.provideo.es/live/algecirastv-livestream.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/sOBMnby.png" group-title="境外频道",Onda Cadiz (720p)
