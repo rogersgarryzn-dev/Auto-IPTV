@@ -27,8 +27,6 @@ https://58c04fb1d143f.streamlock.net/feel_good_radio_1/feel_good_radio_1/playlis
 https://webtvstream.bhtelecom.ba/fightbox.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/mRsnztA.png" group-title="境外频道",FightBox HD
 https://nosignal1.antenaplay.ro/hls/fightbox-hd/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/mRsnztA.png" group-title="境外频道",FightBox Poland (576i)
-http://92.114.85.87:8003/play/a00b/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/9FJct9o.png" group-title="境外频道",FunBox UHD SD (720p)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
 https://webtvstream.bhtelecom.ba/funbox.m3u8
@@ -123,8 +121,6 @@ https://cdn.rtvdrenthe.nl/live/rtvdrenthe/tv/index.m3u8
 https://tv.rtvhorizon.nl/hls/horizon/1_2/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/hucwX6v.png" group-title="境外频道",RTV LOVE (720p)
 https://d2o8iss0ldenh4.cloudfront.net/nlpo/clr-nlpo/rtvlove/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/nYl8H2e.png" group-title="境外频道",RTV Maastricht (720p) [Not 24/7]
-http://stream.rtvmaastricht.nl:8081/rtvm_live/tv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/RosyQkb.png" group-title="境外频道",RTV Meppel (720p)
 https://d2eanln3bsfb0d.cloudfront.net/nlpo/clr-nlpo/rtvmeppel/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/l92Cb6H.png" group-title="境外频道",RTV Noord (720p) [Not 24/7]

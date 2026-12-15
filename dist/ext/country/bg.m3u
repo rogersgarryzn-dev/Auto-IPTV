@@ -12,8 +12,6 @@ https://shift03.isp.bg/BNT4_HD/index.m3u8
 https://cdn2.invivo.bg/Codefashion_5500/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/NXBMzGV.png" group-title="境外频道",Code Health TV (1080p)
 https://cdn2.invivo.bg/codehealth_test/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/NFsWTVp.png" group-title="境外频道",Diema Sport (1080p)
-https://cdn.bulgariatv.workers.dev/diemasport.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/1VIWMNy.png" group-title="境外频道",Live 7 TV (720p) [Geo-blocked]
 https://cdn-eu-west-prod-ingest-infra-dacast-com.akamaized.net/df7ffb5d-c132-47c2-9bf4-3adaa96fdf5a/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/DdZH49P.png" group-title="境外频道",Movie Star (720p)
