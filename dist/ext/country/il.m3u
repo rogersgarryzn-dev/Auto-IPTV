@@ -18,6 +18,8 @@ https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/pla
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/a_plus/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/n1KusFW.png" group-title="境外频道",Arutz HaYeladim (720p)
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/kids_channel/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/he/b/b8/LogoBabyIsrael.png" group-title="境外频道",Baby
+https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=904543
 #EXTINF:-1 tvg-logo="https://cbilling-tv.app/logos/d1ac0595dc05.webp" group-title="境外频道",Beautyz
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/beautyz/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/eFM3bTq.png" group-title="境外频道",Channel 13 (Israel) (720p)
@@ -58,8 +60,6 @@ https://r.il.cdn-redge.media/livehls/oil/freetv/live/keshet_12/live.livx/playlis
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/kneset/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://www.kidstv.co.il/wp-content/uploads/2024/07/logi-logo-1024x1024.png" group-title="境外频道",Logi
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/logi/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/RVtQTed.png" group-title="境外频道",Makan 33 (1080p)
-https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Iq2Kb69.png" group-title="境外频道",Now 14 (1080p)
 https://r.il.cdn-redge.media/livehls/oil/ch14/live/ch14/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/hYrP2P0.png" group-title="境外频道",One (Israel) (1080p)
