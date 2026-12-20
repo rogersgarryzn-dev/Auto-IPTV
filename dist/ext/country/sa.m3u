@@ -30,8 +30,6 @@ https://m3u8-byte.alwaysdata.net/live/16.m3u8
 https://m3u8-byte.alwaysdata.net/live/17.m3u8
 #EXTINF:-1 tvg-logo="https://s3.eu-central-1.amazonaws.com/rotana.website/channels/1688402500.webp" group-title="境外频道",LBC (576p)
 http://185.9.2.18/chid_327/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/A02CptP.png" group-title="境外频道",MBC Max (1080p)
-http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_max/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/pGgp38I.png" group-title="境外频道",Rotana Cinema KSA (540p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/pMMUvkt.png" group-title="境外频道",Rotana Classic (540p)

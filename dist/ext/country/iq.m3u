@@ -18,8 +18,6 @@ https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8
 https://indexforce.com/newshighres/mystream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/3Kv0t3X.png" group-title="境外频道",Alawla TV (1080p)
 https://live.alawla.tv/hls/stream.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/YPj6kXq.png" group-title="境外频道",Alghadeer TV (1080p)
-https://sd343444.vodu.store:3356/live/Alghadeer/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/yHZXPcn.png" group-title="境外频道",Anwar TV2 (720p)
 #EXTVLCOPT:http-referrer=https://odysee.com/
 https://cloud.odysee.live/content/f92670235a1ce2bce4cf77671cc4dcc2188baa1d/master.m3u8
@@ -29,6 +27,8 @@ https://avr.host247.net/live/AvarTv/playlist.m3u8
 https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/kyzH3G5.png" group-title="境外频道",Dijlah TV (1080p)
 https://ghaasiflu.online/Dijlah/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/QmgaPSi.png" group-title="境外频道",EmanTv (1080p)
+https://avr.host247.net/live/emantv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/9lOuzHQ.png" group-title="境外频道",I News (1080p)
 https://live.i-news.tv/hls/stream.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Z7woTe5.png" group-title="境外频道",Iraq Future (480p)
