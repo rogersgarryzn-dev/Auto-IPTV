@@ -23,6 +23,8 @@ https://sd343444.vodu.store:3356/live/Alghadeer/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/yHZXPcn.png" group-title="境外频道",Anwar TV2 (720p)
 #EXTVLCOPT:http-referrer=https://odysee.com/
 https://cloud.odysee.live/content/f92670235a1ce2bce4cf77671cc4dcc2188baa1d/master.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/JazFBkW.jpeg" group-title="境外频道",Avar TV (1080p)
+https://avr.host247.net/live/AvarTv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Channel8corp.png/960px-Channel8corp.png" group-title="境外频道",Channel8 (720p)
 https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/kyzH3G5.png" group-title="境外频道",Dijlah TV (1080p)
@@ -51,13 +53,11 @@ https://andam.uk/ytlive/nrtsport/index.m3u8
 https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Zo3IWOn.png" group-title="境外频道",Rudaw TV (1080p)
 https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/7uQoIXi.png" group-title="境外频道",Samarra TV (720p)
-https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://www.semakurd.net/sites/default/files/imagecache/400xY/shemis-tv.jpg" group-title="境外频道",Shams TV (Iraq) (1080p)
+#EXTINF:-1 tvg-logo="https://www.semakurd.net/sites/default/files/imagecache/400xY/shemis-tv.jpg" group-title="境外频道",Shams TV (1080p)
 https://stream.shams.tv/hls/stream.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/9qFHjnu.png" group-title="境外频道",UTV (Iraq) (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9qFHjnu.png" group-title="境外频道",UTV (1080p)
 https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/rK0y02d.png" group-title="境外频道",Waar TV (1080p)
 https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/9Mspf32.png" group-title="境外频道",Zagros TV (Iraq) (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/9Mspf32.png" group-title="境外频道",Zagros TV (1080p)
 https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8

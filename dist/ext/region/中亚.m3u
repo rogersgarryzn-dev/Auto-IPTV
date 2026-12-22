@@ -1,5 +1,7 @@
 #EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml"
 # 境外 · 中亚
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Nw2R7Dq.png" group-title="境外频道",Abai TV (720p)
+https://abaitv-stream.qazcdn.com/abaitv/abaitv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/D7RBtZ2.png" group-title="境外频道",Altyn Asyr (406p) [Not 24/7]
 https://alpha.tv.online.tm/hls/ch001.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/JdEb4Ug.png" group-title="境外频道",Arkadag TV (406p) [Not 24/7]
