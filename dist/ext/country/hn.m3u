@@ -22,8 +22,8 @@ https://s.emisoras.tv:8081/girasoltv/index.m3u8
 https://stream.condoristream.com/live/g2pFZAuNDeqeDdDBr7PEqngdC7TzxFWl/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/cteBdAJ.jpg" group-title="境外频道",Guayape TV
 https://tv.bitstreaming.net:8443/live/guayapetv.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/2CB5ezq.png" group-title="境外频道",HCH (720p)
-https://streaming.onnethn.com/HCH/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/2CB5ezq.png" group-title="境外频道",HCH (1080p)
+http://190.124.20.69/HCH/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/UCZVQgj.png" group-title="境外频道",ICN Digital
 https://streaming.icndigital.com/live_output/icn_live_stream_1.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/fc5IHSy.png" group-title="境外频道",Lenca TV (720p) [Not 24/7]
@@ -81,5 +81,3 @@ http://186.33.57.100:8000/play/a2r7/index.m3u8
 http://45.166.93.156:9999/play/a0jo/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/CsPkwD5.png" group-title="境外频道",VTV (Honduras) (720p)
 https://streaming.onnethn.com/VTV/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/NB8pfpb.png" group-title="境外频道",Waldivision Internacional
-https://media.streambrothers.com:19360/8308/8308.m3u8
