@@ -2,17 +2,21 @@
 # 境外 · RS
 #EXTINF:-1 tvg-logo="https://i.imgur.com/tOlN5Rz.png" group-title="境外频道",Belle Amie (1080p)
 http://93.86.254.37:52935/live/web/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://www.ktv.rs/wp-content/uploads/2024/03/KTV-LOGO-ZA-SAJT.png" group-title="境外频道",KTV (1080p)
+#EXTINF:-1 tvg-logo="https://www.ktv.rs/wp-content/uploads/2024/03/KTV-LOGO-ZA-SAJT.png" group-title="境外频道",KTV (Serbia) (1080p)
 https://ktvuzivo.rs/memfs/aa5f6ceb-b0e8-46a1-becf-348613489702.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/HBPnUD5.png" group-title="境外频道",Kurir TV (720p)
 https://static.am.mediaoutcast.com/storage/nQJnjJkO/nQJnjJkO/stream/O68x4o8g/720p/720p.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/S1pKHSR.png" group-title="境外频道",RTS 1 (720p) [Not 24/7]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/s0SCAeV.png" group-title="境外频道",Novosadska TV (1080p)
+https://live.novosadska.tv/hls/mystream.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/xQa2idL.png" group-title="境外频道",Pannon TV (648p)
+https://stream.nmih.hu:4102/live.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/S1pKHSR.png" group-title="境外频道",RTS 1 (Serbia) (720p) [Not 24/7]
 https://webtvstream.bhtelecom.ba/rts1.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/jltAf5h.png" group-title="境外频道",RTS 2 (720p) [Not 24/7]
 https://webtvstream.bhtelecom.ba/rts2.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/LjunOdy.png" group-title="境外频道",RTS Svet (720p)
 https://webtvstream.bhtelecom.ba/rts_svet.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/CG44YT3.png" group-title="境外频道",RTV 1 (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/CG44YT3.png" group-title="境外频道",RTV 1 (Serbia) (1080p)
 http://212.200.230.50:1935/RTV/rtv1/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/skpr66t.png" group-title="境外频道",RTV 2 (1080p)
 http://212.200.230.50:1935/RTV/rtv2/playlist.m3u8
@@ -29,7 +33,9 @@ https://streaming.iptv.nextfiber.rs/nxt004/master.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/FPumwfg.png" group-title="境外频道",Sci Fi (720p)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36
 https://webtvstream.bhtelecom.ba/sci-fi.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/LIUtEgD.png" group-title="境外频道",TV AS (576p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/IPe4ZdL.png" group-title="境外频道",Super TV Smederevo (360p)
+https://183.giatvcdn.com/ssh101/ssh101/televizijasuper/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/LIUtEgD.png" group-title="境外频道",TV AS (Serbia) (576p)
 https://stream.toobimedia.org/public/assabac.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/0psj3fj.png" group-title="境外频道",TV Jefimija (576p)
 https://live.jefimija.eu/hls/stream.m3u8

@@ -32,7 +32,7 @@ http://88.212.15.50/live/test_prima_plus_25p/playlist.m3u8
 http://88.212.15.50/live/prima_love_avc_25p/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/1qJMmBu.png" group-title="境外频道",Senzi (720p)
 http://lb.streaming.sk/senzi/stream/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/oAtcxNZ.png" group-title="境外频道",Sport (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/oAtcxNZ.png" group-title="境外频道",Sport (Slovakia) (1080p)
 http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/LqGT8o9.png" group-title="境外频道",TV Central (540p)
 https://arenasportslovakia.ddns.net/hls/cetv2.m3u8
@@ -52,7 +52,9 @@ https://dash3.antik.sk/live/test_povazie/playlist.m3u8
 http://88.212.7.11/live/test_tv_romana_web_player/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/bUGuntH.png" group-title="境外频道",TV Ruzinov (1080p) [Not 24/7]
 http://lb.streaming.sk/tvruzinov/stream/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/QG0iZlG.png" group-title="境外频道",TVT (486p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Sco4x8t.png" group-title="境外频道",TV9 (Slovakia)
+https://dash4.antik.sk/live/test_tv9/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/QG0iZlG.png" group-title="境外频道",TVT (Slovakia) (486p)
 https://5ca49f2417d90.streamlock.net/live/turzovka/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/psb8GxZ.png" group-title="境外频道",Televizia Mocenok (720p)
 https://5ca49f2417d90.streamlock.net/mocenok/livestream/playlist.m3u8
