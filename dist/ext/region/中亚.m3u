@@ -1,7 +1,5 @@
 #EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml"
 # 境外 · 中亚
-#EXTINF:-1 tvg-logo="https://i.imgur.com/Nw2R7Dq.png" group-title="境外频道",Abai TV (720p)
-https://abaitv-stream.qazcdn.com/abaitv/abaitv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/D7RBtZ2.png" group-title="境外频道",Altyn Asyr (406p) [Not 24/7]
 https://alpha.tv.online.tm/hls/ch001.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/JdEb4Ug.png" group-title="境外频道",Arkadag TV (406p) [Not 24/7]
@@ -12,8 +10,8 @@ https://alpha.tv.online.tm/hls/ch006.m3u8
 http://185.121.1.163:8083/Badakhshon/index.m3u8
 #EXTINF:-1 tvg-logo="https://vote.rtrk.kz/img/balapan-logo.png" group-title="境外频道",Balapan HD (1080p)
 https://balapantv-stream.qazcdn.com/balapantv/balapantv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://otv.server-img.lfstrm.tv/images/channel_logos/logo_638108d82e47243302bc81f1.png" group-title="境外频道",Balapan International (1080p)
-https://live-3.otcnet.ru/Balapan/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/D5ylCiX.png" group-title="境外频道",Balastan
+https://stream.utrk.kg/tv/balastan/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/WWPIziG.png" group-title="境外频道",Dushanbe HD (1080p)
 http://185.121.1.163:8083/DushanbeHD/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/RngmCDn.png" group-title="境外频道",Futbol (1080p)
@@ -26,6 +24,8 @@ http://89.218.30.37/ktklive/live.hq/playlist.m3u8
 http://185.121.1.163:8083/Kinoteatr/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/XMyRwDk.png" group-title="境外频道",MTRK (576p)
 https://tvcdn01.esilnet.kz/tv/mtrk/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/nMbzmos.png" group-title="境外频道",Madaniyat
+https://stream.utrk.kg/tv/madanyat/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.ibb.co/2Kvcj5Q/manas.jpg" group-title="境外频道",Manas TV (1080p)
 http://212.42.111.152:8080/hls/manas.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/pWbJzr9.png" group-title="境外频道",Miras (406p) [Not 24/7]
@@ -34,6 +34,8 @@ https://alpha.tv.online.tm/hls/ch003.m3u8
 http://185.121.1.163:8083/Navo/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/mmKWrWs.png" group-title="境外频道",Novoe televidenie (720p)
 https://live.zhanafm.kz:8181/memfs/fd715789-382f-4ec6-b4ba-d8e2fde59c7b.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/UDJ0P5Q.png" group-title="境外频道",QazSport (480p) [Geo-blocked]
+https://qazsporttv-stream.qazcdn.com/qazsporttv/qazsporttv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/oI8g396.png" group-title="境外频道",Qazaqstan HD (1080p) [Not 24/7]
 https://qazaqstantv-stream.qazcdn.com/qazaqstantv/qazaqstantv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/KJHWZ3B.png" group-title="境外频道",Rika TV (480p)
@@ -48,6 +50,8 @@ https://live-tdk42kz.cdnvideo.ru/tdk42kz/tdk42kz_720.smil/playlist.m3u8
 https://alpha.tv.online.tm/hls/ch007.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/n6vITLu.png" group-title="境外频道",Turkmenistan Sport (406p) [Not 24/7]
 https://alpha.tv.online.tm/hls/ch004.m3u8
+#EXTINF:-1 tvg-logo="https://i.ibb.co/VJ7cPRH/Xp5clCA.png" group-title="境外频道",UTRK
+https://stream.utrk.kg/tv/utrk2026/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/jTL6TvC.png" group-title="境外频道",Ulytau (720p)
 https://ulytau.tv/hls/master.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/QVWBNGM.png" group-title="境外频道",Yaslyk (406p) [Not 24/7]
