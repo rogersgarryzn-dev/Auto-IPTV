@@ -14,8 +14,6 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u
 http://edge02.cdn.omxx.net/live/ar/dz/xx/algerian_4kids/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/jcl1nNR.png" group-title="境外频道",7 Info (1080p)
 https://stream.7info.net/live/7info/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/aZyKsyN.png" group-title="境外频道",ACN TV (1080p)
-https://cdn.acnlive.net/LiveApp/streams/hold_the_line.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/vyVEXYL.png" group-title="境外频道",AL24 News
 https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/uwuSXJ8.png" group-title="境外频道",Adinkra TV (1080p)
@@ -27,8 +25,6 @@ https://kali.vdopanel.com:3119/hybrid/play.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/spQgX7X.png" group-title="境外频道",Afrique Media (720p)
 #EXTVLCOPT:http-referrer=https://odysee.com
 https://cloud.odysee.live/content/fe06b3cdc9412e359368b2455b6ea5e93856e382/master.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/bjaZ3kO.png" group-title="境外频道",Afroculture TV
-https://streamtv.cmediahosthosting.net:3836/live/myafroculturelive.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/xFm2co6.png" group-title="境外频道",Akili Kids! (720p)
 https://m6.livecdn.io/akilikids.co.ke/akilikids.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/5FrE3Nv.png" group-title="境外频道",Al Alamiya 2
@@ -45,8 +41,6 @@ https://starmenajo.com/hls/almasar/index.m3u8
 http://edge02.cdn.omxx.net/live/ar/eg/xx/alqahera_news/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Allo%20Cine.jpeg" group-title="境外频道",Allo Cine (1080p)
 https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/aMxID9Q.png" group-title="境外频道",Alzarga TV (1080p)
-https://dark-shape-0af9.maburahma21.workers.dev/live/8181.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/L8UPGPC.png" group-title="境外频道",Amou Yazid TV (576p)
 http://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/XjzK3gZ.png" group-title="境外频道",Arryadia (720p)
@@ -195,24 +189,24 @@ https://stream.kingdommediaug.com/ktv/video.m3u8
 https://broadlio.com/hls/tv/kaback-tv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/z0yttDX.png" group-title="境外频道",Kameme TV (1080p)
 https://kamemetv.co.ke/hls/ktv.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/zojMTP9.png" group-title="境外频道",Koogi TV (1080p)
+https://5d658d7e9f562.streamlock.net/koogi.tv/koogi.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/Hg5YTwu.png" group-title="境外频道",LN24SA (1080p)
 https://cdnstack.internetmultimediaonline.org/ln24/ln24.stream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://www.snrt.ma/sites/default/files/2023-04/laayoune.png" group-title="境外频道",Laayoune TV (720p)
 http://edge02.cdn.omxx.net/live/ar/ma/xx/laayoune/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/zzG1S2n.png" group-title="境外频道",Laura Dave Media TV (720p)
 https://streaming.lauradavemedia.com/ldm/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/2igwi7g.png" group-title="境外频道",Le Monde en 24h
-https://stream.berosat.live/hls/monde24h-tv-index/monde24h-tv-index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/pEoOtEf.jpeg" group-title="境外频道",Le Nouveau Manager TV
 https://lnmlive.com/live/lnmtv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/KSUny9D.jpeg" group-title="境外频道",Libya Al Wataniya (360p)
 https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Lixdof%20TV.jpeg" group-title="境外频道",Lixdof TV (720p)
 https://2nbyjq47d53k-hls-live.5centscdn.com/Lixdofmultimedia/f55247a8bae691deb0ae56982af2d6bf.sdp/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/fQhrsdr.png" group-title="境外频道",Lollywood HD TV
-https://stream.berosat.live/hls/lollywood-hd/lollywood-hd.m3u8
 #EXTINF:-1 tvg-logo="https://i.ibb.co/xXZ5kFy/unnamed.jpg" group-title="境外频道",Louga TV (480p)
 https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/EPmWNfz.jpg" group-title="境外频道",MERU TV (720p) [Not 24/7]
+https://goliveafrica.media:9998/live/628e5c1991061/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/a20DHnj.png" group-title="境外频道",Medi1TV Afrique (1080p)
 https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-afrique_tm7tu45/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/3YsZPY6.jpeg" group-title="境外频道",Medi1TV Arabic (1080p)
@@ -231,8 +225,6 @@ http://connectiktv.ddns.net:5000/mytvchannel/@mytvchannel/playlist.m3u8
 https://strhlslb01.streamakaci.tv/str_ntv_ntv/str_ntv_ntv_multi/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/qvCgI8N.png" group-title="境外频道",News Central (720p)
 https://wf.newscentral.ng:8443/hls/stream.m3u8
-#EXTINF:-1 group-title="境外频道",Nigbati (720p) [Not 24/7]
-https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_023/Stream/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/FasJFMM.png" group-title="境外频道",Nile Drama (576p)
 #EXTVLCOPT:http-referrer=https://entv.dz/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0 Win64 x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/109.0.0.0 Safari/537.36
@@ -255,10 +247,10 @@ http://connectiktv.ddns.net:5000/plextv/@plextv/playlist.m3u8
 https://video.pppfan.com/hls/master.m3u8
 #EXTINF:-1 tvg-logo="https://i.ibb.co/N70QyQ7/Qausain-TV-logo.png" group-title="境外频道",Qausain TV (720p)
 https://acasmedia3.acangroup.org/qausaintv/qausaintv_output/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/PIBtCEN.jpeg" group-title="境外频道",RL PRO TV (480p)
+https://stream.berosat.live:19360/rlpro-tv/rlpro-tv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/sbeuEYY.png" group-title="境外频道",ROV TV (576p)
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_012/Stream/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/BFfLV0y.png" group-title="境外频道",RTB (360p) [Not 24/7]
-https://edge12.vedge.infomaniak.com/livecast/ik:rtblive1_8/manifest.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/OFZm8ic.png" group-title="境外频道",RTB 3
 https://edge13.vedge.infomaniak.com/livecast/ik:rtb3-1/manifest.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/vNCVLuO.png" group-title="境外频道",RTNB Divertissement
@@ -361,6 +353,8 @@ https://cdn.freevisiontv.co.za/sttv/smil:tshwane.stream.smil/playlist.m3u8
 http://edge02.cdn.omxx.net/live/ar/tn/xx/tunisna/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/K4GDwMp.png" group-title="境外频道",W-Sport
 http://88.212.7.14/live/wsport_atk/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/3uEuzVH.jpeg" group-title="境外频道",Waffi TV (1080p)
+https://oqgdro3xd4rm-hls-live.5centscdn.com/WaffiTVlive/bee606369574f5d5b051ed5399091798.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/4PUUp3E.png" group-title="境外频道",Wan Luo TV (576p)
 https://stream.hydeinnovations.com/luotv-flussonic/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/f9pL2NE.png" group-title="境外频道",Wasat TV (1080p)

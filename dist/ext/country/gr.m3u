@@ -24,8 +24,6 @@ https://cdn5.smart-tv-data.com/bluesky/bluesky-live/playlist.m3u8
 https://eu1.streams.gr:8081/centertv/index.m3u8
 #EXTINF:-1 tvg-logo="https://www.channel8.gr/img/channel8.png" group-title="境外频道",Channel 8 (Greece) (1080p)
 https://gra1.crystalweb.net:1936/channel8/channel8/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/m7gb941.png" group-title="境外频道",Choice (1080p)
-https://eu1.streams.gr:8081/choicetv/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/EFL1Tjg.png" group-title="境外频道",Corfu Channel (720p)
 https://itv.streams.ovh:1936/corfuchannel/corfuchannel/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.ibb.co/Nt79gnx/319386123-3050873715211949-6691293256713061450-n-1024x752.png" group-title="境外频道",DELTA TV (720p)
@@ -38,8 +36,6 @@ https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTCosmos/default/index.m3u8
 https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/QQSSMZx.png" group-title="境外频道",Ecclesia TV (1080p)
 https://liveopen.siliconweb.com/openTvLive/openEcclessia/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/zuyYIca.png" group-title="境外频道",Egnatia TV (576p)
-https://video.streams.ovh:1936/egnatiatv/egnatiatv/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/3S4P7ob.png" group-title="境外频道",Epiloges TV (480p)
 https://gra1.crystalweb.net:1936/epilogestv/epilogestv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/nYVqhu8.png" group-title="境外频道",Epirus TV1 (720p)
