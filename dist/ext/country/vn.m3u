@@ -2,8 +2,6 @@
 # 境外 · 越南
 #EXTINF:-1 tvg-logo="https://i.imgur.com/mgp6RAU.png" group-title="境外频道",An Giang TV 1 (576p)
 https://luuchieu.truyenhinhso.vn/media/live/EC0F7C1B237EB60327827853/index.m3u8
-#EXTINF:-1 group-title="境外频道",Binh Thuan TV (720p)
-https://dethich.pw/lamdong2/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/Logo%20kh%C3%A1c/CTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20C%C3%A0%20Mau%20HD/CTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20C%C3%A0%20Mau.png" group-title="境外频道",Ca Mau TV (720p) [Geo-blocked]
 https://tv.ctvcamau.vn/live/tv/tv.m3u8
 #EXTINF:-1 tvg-logo="https://i.ibb.co/MDhNH26J/cantho1-2025.png" group-title="境外频道",Can Tho TV (1080p)
@@ -96,8 +94,6 @@ https://dethich.pw/vtv7/index.m3u8
 https://dethich.pw/vtv8/index.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3b/VTV9_logo_2026.png" group-title="境外频道",VTV9 HD (720p)
 https://dethich.pw/vtv9/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/xW9rY7s.png" group-title="境外频道",Vietnam Today (1080p)
-https://amagi-live.ondemandkorea.com/amgplt0456.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/5YFsqPx.png" group-title="境外频道",Vinh Long TV 1 (720p)
 https://dethich.pw/thvl1/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/OQXEhqu.png" group-title="境外频道",Vinh Long TV 3 (720p)
