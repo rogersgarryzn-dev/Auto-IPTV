@@ -107,6 +107,8 @@ https://d1axml5ozykh3g.cloudfront.net/live/omroepwest/tv/index.m3u8
 https://d3isaxd2t6q8zm.cloudfront.net/live/omroepzeeland/tv/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/khacDTU.png" group-title="境外频道",Omrop Fryslan (1080p) [Not 24/7]
 https://s-d15f8b0b.b.cdn.bluebillywig.com/live/omropfryslan/f8f68bd5/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/I0JJySN.png" group-title="境外频道",Paramount Network (Netherlands)
+http://195.184.91.188:8080/play/14/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/dYBTrLc.png" group-title="境外频道",RN7 (1080p)
 https://streams.rn7.nl/memfs/49823eea-a17d-4e39-a435-75b6d60df96e.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/UdYMXWQ.png" group-title="境外频道",RPL Woerden (720p)
