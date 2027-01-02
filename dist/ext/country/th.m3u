@@ -82,8 +82,6 @@ https://live-us1.thaimomo.com/live-as/chtsport-1/playlist.m3u8
 https://live.thaichaiyo.tv/tcy/live-transmux.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/CwalZjr.png" group-title="境外频道",Thai PBS (576p)
 https://live-us1.thaimomo.com/live-as/chThaipbshd-2/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/Okcnmt6.png" group-title="境外频道",Thai Parliament Television (1080p) [Not 24/7]
-https://tv-live.tpchannel.org/live/tv.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/qIorZoy.png" group-title="境外频道",Thairath TV (576p)
 https://live-us1.thaimomo.com/live-as/chthairathhd-3/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/tRFnV9M.png" group-title="境外频道",Top News (720p)
